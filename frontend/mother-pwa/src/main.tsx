@@ -4,7 +4,13 @@ import './index.css'
 import App from './App.tsx'
 import { motherApiFetchV1 } from './api/authClient.ts'
 
-(window as any).motherApiFetchV1 = motherApiFetchV1;
+declare global {
+  interface Window {
+    motherApiFetchV1: typeof motherApiFetchV1
+  }
+}
+
+window.motherApiFetchV1 = motherApiFetchV1
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
