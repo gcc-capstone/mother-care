@@ -1,9 +1,33 @@
-function App() {
-  return (
-    <h1 className="p-6 text-3xl font-semibold text-[var(--ink)]">
-      MotherCare
-    </h1>
-  )
-}
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import AppLayout from './layouts/AppLayout'
+import { ActionLink, Page } from './components/Page'
+import Home from './screens/Home'
+import Forms from './screens/Forms'
+import Resources from './screens/Resources'
+import Goals from './screens/Goals'
 
-export default App
+const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <AppLayout />,
+    children: [
+      { index: true, element: <Home /> },
+      { path: 'forms', element: <Forms /> },
+      { path: 'resources', element: <Resources /> },
+      { path: 'goals', element: <Goals /> },
+      {
+        path: '*',
+        element: (
+          <Page title="Page not found">
+            <p>Choose a tab below or return home.</p>
+            <ActionLink to="/">Go home</ActionLink>
+          </Page>
+        ),
+      },
+    ],
+  },
+])
+
+export default function App() {
+  return <RouterProvider router={router} />
+}
