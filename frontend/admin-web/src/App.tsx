@@ -7,17 +7,29 @@ import Forms from './screens/Forms'
 import Resources from './screens/Resources'
 import Goals from './screens/Goals'
 
+/**
+ * To add a new page:
+ *   1. Create the component in src/screens
+ *   2. Add a route to `children` below
+ *   3. Add a link in src/components/SideNav.tsx if it belongs in the menu
+ */
+
 const router = createBrowserRouter([
   {
+    // Every page is a child of AdminLayout, which provides the side nav bar and stuff
     path: '/',
     element: <AdminLayout />,
     children: [
       { index: true, element: <Navigate to="/dashboard" replace /> },
+
+      // Main pages
       { path: 'dashboard', element: <Dashboard /> },
       { path: 'mothers', element: <Mothers /> },
       { path: 'forms', element: <Forms /> },
       { path: 'resources', element: <Resources /> },
       { path: 'goals', element: <Goals /> },
+
+      // Any URL not matched above
       {
         path: '*',
         element: (
@@ -30,6 +42,7 @@ const router = createBrowserRouter([
   },
 ])
 
+// The app component renders the router, which renders the current page
 export default function App() {
   return <RouterProvider router={router} />
 }
