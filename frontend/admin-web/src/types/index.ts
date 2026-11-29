@@ -40,3 +40,13 @@ export interface FormAssignment {
   dueDate: string
   status: 'Assigned' | 'Completed'
 }
+
+// matches the backend's userRole enum
+export type Role = 'Admin' | 'Mother'
+
+// the signed in user (keep track of so that we can show/hide things based on their role)
+export interface CurrentUser {
+  id: string
+  username: string
+  roles: Role[]
+}

@@ -41,7 +41,7 @@ export interface FormAssignment {
   status: 'Assigned' | 'Completed'
 }
 
-/** A form assigned to the signed-in mother, with the form's questions included */
+// form assigned to mother
 export interface AssignedForm {
   assignmentId: string
   form: Form
@@ -49,5 +49,15 @@ export interface AssignedForm {
   status: 'Assigned' | 'Completed'
 }
 
-/** A mother's answers to a form, keyed by question id, e.g. { q1: 'Good', q2: 'yes' } */
+// A mother's answers to a form 
 export type FormAnswers = Record<string, string>
+
+// matches the backend's userRole enum
+export type Role = 'Admin' | 'Mother'
+
+// the signed in user (keep track of so that we can show/hide things based on their role)
+export interface CurrentUser {
+  id: string
+  username: string
+  roles: Role[]
+}

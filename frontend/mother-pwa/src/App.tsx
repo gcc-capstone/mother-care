@@ -5,11 +5,16 @@ import Home from './screens/Home'
 import Forms from './screens/Forms'
 import Resources from './screens/Resources'
 import Goals from './screens/Goals'
+import RequireRole from './components/RequireRole'
 
 const router = createBrowserRouter([
   {
     path: '/',
-    element: <AppLayout />,
+    element: (
+      <RequireRole role="Mother">
+        <AppLayout />
+      </RequireRole>
+    ),
     children: [
       { index: true, element: <Home /> },
       { path: 'forms', element: <Forms /> },

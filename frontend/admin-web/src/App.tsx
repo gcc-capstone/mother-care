@@ -6,6 +6,7 @@ import Mothers from './screens/Mothers'
 import Forms from './screens/Forms'
 import Resources from './screens/Resources'
 import Goals from './screens/Goals'
+import RequireRole from './components/RequireRole'
 
 /**
  * To add a new page:
@@ -18,7 +19,12 @@ const router = createBrowserRouter([
   {
     // Every page is a child of AdminLayout, which provides the side nav bar and stuff
     path: '/',
-    element: <AdminLayout />,
+    // Only allow users with the "Admin" role to access the admin pages
+    element: (
+      <RequireRole role="Admin">
+        <AdminLayout />
+      </RequireRole>
+    ),
     children: [
       { index: true, element: <Navigate to="/dashboard" replace /> },
 
