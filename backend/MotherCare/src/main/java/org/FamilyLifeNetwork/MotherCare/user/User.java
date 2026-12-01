@@ -13,7 +13,7 @@ import java.util.Set;
 import java.util.HashSet;
 
 @Entity
-@Table(name = "users")
+@Table(name = "users", uniqueConstraints = @UniqueConstraint(columnNames = {"oidc_issuer", "oidc_subject"}))
 // @Inheritance(strategy = InheritanceType.JOINED)
 @Getter
 @NoArgsConstructor //(access = AccessLevel.PROTECTED)
@@ -41,6 +41,14 @@ public class User {
     @Setter
     @Column(name = "name", length = 20, nullable = false, unique = true)
     private String username;
+
+    @Setter
+    @Column(name = "oidc_issuer", length = 512)
+    private String oidcIssuer;
+
+    @Setter
+    @Column(name = "oidc_subject")
+    private String oidcSubject;
 
     @Setter
     @Column(name = "password_hash", nullable = false)
