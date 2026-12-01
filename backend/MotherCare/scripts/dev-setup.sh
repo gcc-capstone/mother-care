@@ -81,7 +81,8 @@ printf 'Local JWT keys are ready (existing keys preserved).\n'
 bash ./gradlew --no-daemon clean build
 [[ "$mode" != --build-only ]] || exit 0
 
-"${compose[@]}" up --build --detach --wait --wait-timeout 120
+# Keycloak's first startup includes server augmentation and database initialization.
+"${compose[@]}" up --build --detach --wait --wait-timeout 300
 printf '\nBackend: http://localhost:%s\nSwagger: http://localhost:%s/swagger-ui/index.html\n' "${BACKEND_PORT:-8080}" "${BACKEND_PORT:-8080}"
 printf 'Logs: docker compose -f docker-compose.yml -f docker-compose.local.yml logs -f backend\n'
 printf 'Stop: bash scripts/dev-setup.sh --stop\n'
