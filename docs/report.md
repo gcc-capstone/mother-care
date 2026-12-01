@@ -28,17 +28,6 @@ The following are the representative tasks that tell the stories of those who wo
 
 **\*\*MVP\*\*** It is Thursday, and Jan doesn't get paid until Friday. She has run out of diapers for her 6-month-old child. She has a 20-minute drive from work to daycare, and she wants somewhere nearby where she can get diapers for free or very cheaply. Before leaving work, she looks for diaper resources in her county that FamilyLife trusts. Because she has used the app before, it already displays diaper bank locations near her home based on her profile. She finds a location, confirms that it is open, and goes there using her phone's map app.
 
-### Task 2: Reward Users for Interaction
-
-It is a Tuesday night, and Jan has 15 minutes of free time while her baby is sleeping. She wants to earn store credits to afford diapers which cost 30 credits. Jan currently has 20 credits. She finds two videos on baby CPR and feeding, each giving 5 credits. Once completed, Jan officially has the 30 credits so she can pick up the diapers next visit.
-
-
-> [!IMPORTANT]
-> **INSTRUCTOR COMMENT — ACTION REQUIRED**
->
-> Sounds like credits are out - remove or alter this.  Probably remove.
-
-
 ### Task 3: Forms Affect Personalization
 
 **\*\*MVP\*\*** Sarah has a newborn and is looking for support with some of the challenges of raising her child. She hears about Family Life Network and wants to find out what resources are available to her family. She contacts Family Life Network, and an employee sends her a family check-in form that she can complete on her own time. Sarah completes the form, reporting that her family needs help with food and childcare, that she is interested in finding a local church, and the best time of day for her to attend a group. Family Life Network saves her responses to her profile and uses the information to recommend resources and services that meet her family's needs.
@@ -46,12 +35,7 @@ It is a Tuesday night, and Jan has 15 minutes of free time while her baby is sle
 
 ### Task 4: Admin Set Goals
 
-**\*\*MVP\*\*** During Jan's first meeting with counselor Carol, Carol recommends a goal of taking a daily prenatal vitamin. Carol titles the goal "Take Daily Prenatal Vitamin," scheduled with a reminder at 8:00AM daily.
-
-> [!IMPORTANT]
-> **INSTRUCTOR COMMENT — ACTION REQUIRED**
->
-> Please add admin ability to make this daily with an end date, or a one time task like the one below.
+**\*\*MVP\*\*** During Jan's first meeting with counselor Carol, Carol recommends a goal of taking a daily prenatal vitamin for the next 30 days. Carol titles the goal "Take Daily Prenatal Vitamin," scheduled with a reminder at 8:00AM daily.
 
 ### Task 5: Admin Reccomend Resources
 
@@ -69,15 +53,6 @@ On Friday afternoon Lisa is preparing for a Q3 community impact report for Famil
 ### Task 8: Forms Edit Profile
 
 **\*\*MVP\*\*** Before Jan's appointment on Thursday, she completes the standard intake form and notes that her location has changed from Westmoreland to Allegheny. Carol, her counselor, reads over the changes before the appointment and changes her outstanding "Visit The Clothesline" task to "Visit The Sparrows Nest" in Allegheny county.
-
-### Task 9: Different Admin Roles
-
-**\*\*MVP\*\*** On Saturday, Stella is volunteering at FamilyLife store. When Jan comes to the counter to purchase a box of diapers for 30 credits, Stella looks up Jan and sees she has 40 credits, while keeping Jan's counseling, goals, and notes private. Stella confirms Jan has enough and deducts 30 credits from her account. Jan's new balance is 10 and she walks away with the diapers.
-
-> [!IMPORTANT]
-> **INSTRUCTOR COMMENT — ACTION REQUIRED**
->
-> Probably remove this as well - at least from mvp -- we can still discuss making this kind of functionality easy to add...
 
 ### Task 10: Admin Follow Ups
 
