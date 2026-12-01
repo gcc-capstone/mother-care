@@ -62,7 +62,7 @@ On Friday afternoon Lisa is preparing for a Q3 community impact report for Famil
 
 ### Task 10: Mothers Can Record How They're Feeling Daily
 
-On Wednesday night after putting her child to bed, Jan sits down to log her daily mood. She records her mood as Low. He Counselor receives a message in the counselor web portal that Jan's mood has been trending downward, and is now low. The Counselor looks at Jan's mood over the past month to confirm this trend, and decides to send a check-in to see if Jan needs help.
+On Wednesday night after putting her child to bed, Jan sits down to log her daily mood. She records her mood as Low. The Counselor receives a message that Jan's mood has been trending downward and is now low. The Counselor looks at Jan's mood over the past month to confirm the trend, and decides to send a check-in to see if Jan needs help.
 
 ### Task 11: Admins Assign Forms
 
