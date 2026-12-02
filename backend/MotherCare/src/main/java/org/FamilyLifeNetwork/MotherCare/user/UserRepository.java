@@ -12,7 +12,7 @@ import java.util.UUID;
 
 @Repository
 public interface UserRepository extends JpaRepository<User, UUID> {
-    Optional<User> findByOidcIssuerAndOidcSubjectAndEnabledTrue(String issuer, String subject);
+    Optional<User> findByOidcIssuerAndOidcSubject(String issuer, String subject);
 
     @Transactional
     @Modifying

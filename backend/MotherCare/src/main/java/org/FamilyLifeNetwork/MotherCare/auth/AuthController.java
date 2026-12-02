@@ -28,7 +28,7 @@ public class AuthController {
 
     @GetMapping("/me")
     ResponseEntity<CurrentUser> me(@AuthenticationPrincipal OidcUser oidc, Authentication authentication) {
-        var user = users.findByOidcIssuerAndOidcSubjectAndEnabledTrue(
+        var user = users.findByOidcIssuerAndOidcSubject(
                         oidc.getIdToken().getIssuer().toExternalForm(), oidc.getSubject())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.FORBIDDEN));
         var appRoles = Set.of("ROLE_Mother", "ROLE_Admin");
