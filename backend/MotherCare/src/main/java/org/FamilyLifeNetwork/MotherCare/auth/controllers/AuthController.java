@@ -1,4 +1,4 @@
-package org.FamilyLifeNetwork.MotherCare.auth;
+package org.FamilyLifeNetwork.MotherCare.auth.controllers;
 
 import org.FamilyLifeNetwork.MotherCare.user.UserRepository;
 import org.springframework.http.CacheControl;
