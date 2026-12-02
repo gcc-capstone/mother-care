@@ -1,0 +1,19 @@
+{
+  "realm": "mother-care",
+  "enabled": true,
+  "clients": [
+    {
+      "clientId": "mother-care-backend",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${KEYCLOAK_CLIENT_SECRET}",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": [
+        "${APP_BASE_URL}/login/oauth2/code/keycloak"
+      ]
+    }
+  ]
+}

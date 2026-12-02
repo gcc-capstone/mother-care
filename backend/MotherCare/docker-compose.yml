@@ -7,6 +7,10 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-mother_care}
       SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-test_user}
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-test_password}
+      KEYCLOAK_CLIENT_SECRET: ${KEYCLOAK_CLIENT_SECRET:?Set KEYCLOAK_CLIENT_SECRET}
+      KEYCLOAK_PUBLIC_URL: ${KEYCLOAK_PUBLIC_URL:?Set KEYCLOAK_PUBLIC_URL}
+      KEYCLOAK_INTERNAL_URL: ${KEYCLOAK_INTERNAL_URL:-http://keycloak:8080}
+      MOTHERCARE_POST_LOGIN_URL: ${MOTHERCARE_POST_LOGIN_URL:?Set MOTHERCARE_POST_LOGIN_URL}
     ports:
       - "${BACKEND_PORT:-8080}:8080"
     depends_on:
@@ -36,6 +40,10 @@ services:
       KC_DB_URL: jdbc:postgresql://keycloak-db:5432/keycloak
       KC_DB_USERNAME: keycloak
       KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD:?Set KEYCLOAK_DB_PASSWORD}
+      KEYCLOAK_CLIENT_SECRET: ${KEYCLOAK_CLIENT_SECRET:?Set KEYCLOAK_CLIENT_SECRET}
+      APP_BASE_URL: ${APP_BASE_URL:?Set APP_BASE_URL}
+    volumes:
+      - ./keycloak:/opt/keycloak/data/import:ro
     depends_on:
       keycloak-db:
         condition: service_healthy
