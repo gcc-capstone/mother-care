@@ -1,0 +1,83 @@
+:root body[data-page-id] {
+  --mother-care-canvas: #f7f5ee;
+  --mother-care-chrome: #183a2c;
+  --mother-care-link: #2e7166;
+  --mother-care-link-hover: #1d3b34;
+  --pf-v5-global--FontFamily--sans-serif: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pf-v5-global--primary-color--100: var(--mother-care-link);
+  --pf-v5-global--primary-color--200: var(--mother-care-link-hover);
+  --pf-v5-global--active-color--100: var(--mother-care-link);
+  --pf-v5-global--link--Color: var(--mother-care-link);
+  --pf-v5-global--link--Color--hover: var(--mother-care-link-hover);
+}
+
+.pf-v5-theme-dark body[data-page-id] {
+  --mother-care-canvas: #172923;
+  --mother-care-link: #a3dccc;
+  --mother-care-link-hover: #dcece6;
+}
+
+.pf-v5-c-masthead {
+  --pf-v5-c-masthead--BackgroundColor: var(--mother-care-chrome);
+}
+
+.pf-v5-c-masthead__brand {
+  flex-shrink: 0;
+  max-width: none;
+  overflow: visible;
+  padding-inline-end: 0.75rem;
+}
+
+.pf-v5-c-masthead__brand > :is(img, svg) {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: 2rem;
+  object-fit: contain;
+}
+
+@media (max-width: 36rem) {
+  .pf-v5-c-masthead__brand > :is(img, svg) {
+    height: 1.75rem;
+  }
+}
+
+.pf-v5-c-page {
+  --pf-v5-c-page--BackgroundColor: var(--mother-care-canvas);
+}
+
+.pf-v5-c-page__sidebar {
+  --pf-v5-c-page__sidebar--BackgroundColor: var(--mother-care-chrome);
+}
+
+.pf-v5-c-page__sidebar .pf-v5-c-nav {
+  background-color: var(--mother-care-chrome);
+  --pf-v5-c-nav__link--Color: #fff;
+  --pf-v5-c-nav__link--hover--Color: #fff;
+  --pf-v5-c-nav__link--focus--Color: #fff;
+  --pf-v5-c-nav__link--active--Color: #fff;
+  --pf-v5-c-nav__link--m-current--Color: #fff;
+  --pf-v5-c-nav__link--hover--BackgroundColor: #285540;
+  --pf-v5-c-nav__link--focus--BackgroundColor: #285540;
+  --pf-v5-c-nav__link--active--BackgroundColor: #33624d;
+  --pf-v5-c-nav__link--m-current--BackgroundColor: #33624d;
+  --pf-v5-c-nav__link--m-current--after--BorderColor: #a3dccc;
+  --pf-v5-c-nav__section-title--Color: #dcece6;
+}
+
+.pf-v5-c-nav__section-title > [data-testid="currentRealm"] + .pf-v5-c-label {
+  display: none;
+}
+
+.pf-v5-c-button.pf-m-primary {
+  --pf-v5-c-button--m-primary--BackgroundColor: #2e7166;
+  --pf-v5-c-button--m-primary--hover--BackgroundColor: #1d3b34;
+  --pf-v5-c-button--m-primary--focus--BackgroundColor: #1d3b34;
+  --pf-v5-c-button--m-primary--active--BackgroundColor: #1d3b34;
+  --pf-v5-c-button--m-primary--Color: #fff;
+}
+
+body[data-page-id] .keycloak__loading-container {
+  background-color: var(--mother-care-canvas);
+  color: var(--mother-care-link-hover);
+}

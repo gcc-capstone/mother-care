@@ -1,6 +1,10 @@
 {
   "realm": "mother-care",
+  "displayName": "Mother Care",
   "enabled": true,
+  "loginTheme": "mother-care",
+  "adminTheme": "mother-care",
+  "accountTheme": "mother-care",
   "roles": {
     "realm": [
       {

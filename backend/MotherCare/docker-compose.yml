@@ -45,6 +45,7 @@ services:
       APP_BASE_URL: ${APP_BASE_URL:?Set APP_BASE_URL}
     volumes:
       - ./keycloak:/opt/keycloak/data/import:ro
+      - ./keycloak/themes/mother-care:/opt/keycloak/themes/mother-care:ro
     depends_on:
       keycloak-db:
         condition: service_healthy
