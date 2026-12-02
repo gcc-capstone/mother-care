@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { getCurrentUser } from '../api/currentUser'
 import type { CurrentUser, Role } from '../types'
+import { signInUrl } from '../api/authClient'
 
 // Component that checks if the current user has the required role and renders children if they do, or an error message if they don't
 export default function RequireRole({ role, children }: { role: Role; children: ReactNode }) {
@@ -15,8 +16,9 @@ export default function RequireRole({ role, children }: { role: Role; children: 
 
   if (user === undefined) return <p className="p-6 text-muted">Loading…</p>
 
-  // TODO: send to the login page once it exists
-  if (user === null) return <p className="p-6">Please sign in.</p>
+  if (user === null) {
+    return <a href={signInUrl}>Sign in</a>
+  }
 
   if (!user.roles.includes(role)) {
     return (

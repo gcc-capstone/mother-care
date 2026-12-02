@@ -3,6 +3,8 @@
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8080';
 const API_PREFIX = '/mother-care/api/v1';
 
+export const signInUrl = `${API_BASE}/auth/start/admin`
+
 interface CsrfResponse {
     token: string;
     headerName: string;
