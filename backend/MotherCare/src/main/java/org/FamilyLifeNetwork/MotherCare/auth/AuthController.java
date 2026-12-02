@@ -39,7 +39,7 @@ public class AuthController {
                 .sorted()
                 .toList();
         return ResponseEntity.ok().cacheControl(CacheControl.noStore())
-                .body(new CurrentUser(user.getId(), user.getUsername(), roles));
+                .body(new CurrentUser(user.getId(), oidc.getPreferredUsername(), roles));
     }
 
     @GetMapping("/secure-test")

@@ -28,7 +28,9 @@ import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 
 @Configuration(proxyBeanMethods = false)
 class KeycloakSecurityConfig {
@@ -38,23 +40,32 @@ class KeycloakSecurityConfig {
     }
 
     @Bean
-    OAuth2UserService<OidcUserRequest, OidcUser> linkedKeycloakUser(UserRepository users) {
+    OAuth2UserService<OidcUserRequest, OidcUser> linkedKeycloakUser(UserRepository users){
         var delegate = new OidcUserService();
+
         return request -> {
             var oidc = delegate.loadUser(request);
-            var issuer = oidc.getIdToken().getIssuer().toExternalForm();
-            users.findByOidcIssuerAndOidcSubjectAndEnabledTrue(issuer, oidc.getSubject())
-                    .orElseThrow(() -> new OAuth2AuthenticationException(
-                            new OAuth2Error("access_denied"),
-                            "No enabled MotherCare account is linked to this identity"));
+            var claimedRoles = oidc.getIdToken().getClaimAsStringList("mothercare_roles");
+
+            var roles = claimedRoles == null ? List.<String>of() : claimedRoles.stream().filter(role -> "Mother".equals(role) || "Admin".equals(role)).distinct().toList();
+
+            if (roles.isEmpty()) {
+                throw new OAuth2AuthenticationException(
+                        new OAuth2Error("access_denied"),
+                        "The Keycloak account has no MotherCare role"
+                );
+            }
+
+            users.createProfileIfMissing(
+                    UUID.randomUUID(),
+                    oidc.getIdToken().getIssuer().toExternalForm(),
+                    oidc.getSubject()
+            );
 
             Set<GrantedAuthority> authorities = new HashSet<>(oidc.getAuthorities());
-            var roles = oidc.getIdToken().getClaimAsStringList("mothercare_roles");
-            if (roles != null) {
-                roles.stream().filter(Set.of("Mother", "Admin")::contains)
-                        .map(role -> new SimpleGrantedAuthority("ROLE_" + role))
-                        .forEach(authorities::add);
-            }
+
+            roles.forEach(role -> authorities.add(new SimpleGrantedAuthority("ROLE_" + role)));
+
             return new DefaultOidcUser(authorities, oidc.getIdToken(), oidc.getUserInfo());
         };
     }
