@@ -1,0 +1,78 @@
+.login-pf {
+  --keycloak-card-top-color: #2e7166;
+  --mother-care-canvas: #f7f5ee;
+  --mother-care-sage: #edf6f2;
+  --mother-care-ink: #1d3b34;
+  --mother-care-link: #2e7166;
+  --mother-care-link-hover: #1d3b34;
+  --pf-v5-global--FontFamily--sans-serif: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pf-v5-global--link--Color: var(--mother-care-link);
+  --pf-v5-global--link--Color--hover: var(--mother-care-link-hover);
+}
+
+.login-pf.pf-v5-theme-dark {
+  --mother-care-canvas: #172923;
+  --mother-care-sage: #223b33;
+  --mother-care-ink: #dcece6;
+  --mother-care-link: #a3dccc;
+  --mother-care-link-hover: #dcece6;
+}
+
+.login-pf body {
+  background: radial-gradient(ellipse at top, var(--mother-care-sage), var(--mother-care-canvas) 70%);
+}
+
+.pf-v5-c-login__container {
+  grid-template-columns: minmax(0, 28rem);
+}
+
+@media (max-width: 36rem) {
+  .pf-v5-c-login__container {
+    width: calc(100% - 2rem);
+  }
+}
+
+#kc-header-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: var(--mother-care-ink) !important;
+  font: 400 2rem/1.2 Georgia, "Times New Roman", serif;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+#kc-header-wrapper::before {
+  content: "";
+  flex: 0 0 2.75rem;
+  height: 2.75rem;
+  background: url("../img/monogram.svg") center / contain no-repeat;
+}
+
+.pf-v5-c-login__main {
+  border-radius: 1rem;
+  box-shadow: 0 10px 36px #142f2524;
+}
+
+.pf-v5-c-login__main-header {
+  border-radius: 1rem 1rem 0 0;
+}
+
+#kc-page-title {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.pf-v5-c-button.pf-m-primary {
+  --pf-v5-c-button--m-primary--BackgroundColor: #2e7166;
+  --pf-v5-c-button--m-primary--hover--BackgroundColor: #1d3b34;
+  --pf-v5-c-button--m-primary--focus--BackgroundColor: #1d3b34;
+  --pf-v5-c-button--m-primary--active--BackgroundColor: #1d3b34;
+  --pf-v5-c-button--m-primary--Color: #fff;
+  --pf-v5-c-button--BorderRadius: 0.5rem;
+}
+
+.pf-v5-c-form-control:not(.pf-m-error) {
+  --pf-v5-c-form-control--hover--BorderBottomColor: var(--mother-care-link);
+  --pf-v5-c-form-control--focus--BorderBottomColor: var(--mother-care-link);
+}

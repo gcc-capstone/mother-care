@@ -10,56 +10,58 @@ From this directory:
 bash scripts/dev-setup.sh
 ```
 
-The script creates your own 3072-bit RSA private key (PKCS#8) and public key
-(X.509) in `src/main/resources/private_key.pem` and `public_key.pem`. It preserves
-existing keys, restores a missing public key from the private key, and stops on
-invalid or mismatched keys. Keys are ignored by Git; do not share them.
+On first run, the script creates a Git-ignored `.env` with local URLs, random
+Keycloak database and admin passwords, and a random client secret. Reruns reuse
+the existing file.
 
 It then downloads the pinned Gradle distribution if needed, runs `clean build`
-(including tests), builds the backend container, and starts PostgreSQL and the
-backend. First use requires internet access for Gradle, dependencies, and images.
+(including tests), builds the backend container, and starts PostgreSQL, Keycloak,
+and the backend. First use requires internet access for Gradle, dependencies, and
+images.
 
 - Backend: <http://localhost:8080>
 - Swagger UI: <http://localhost:8080/swagger-ui/index.html>
+- Keycloak admin console: <http://localhost:8081/admin/>
 
-An authenticated API route still requires a valid access token. This setup does
-not create accounts or implement login/refresh/logout handlers. The current test
-suite verifies application startup; add endpoint tests as handlers are implemented.
+The Keycloak console uses `admin` by default and the `KEYCLOAK_ADMIN_PASSWORD`
+from `.env`. Set up application roles and test users in the `mother-care` realm.
+Swagger requires the `Admin` role.
 
-The local Compose override allows cookies over HTTP and public Swagger. CORS
-allows the localhost frontend ports listed in `application.properties`. Browser
-requests must include credentials and bootstrap `/autoauth/csrf` before mutations,
-then send the returned CSRF header. These local settings do not change the main
-application's Secure-cookie setting.
+The local Compose override allows session cookies over HTTP and configures CORS
+for the localhost frontends. Browser requests must include credentials and
+bootstrap `/autoauth/csrf` before mutations, then send the returned CSRF header.
 
 ## Other commands
 
 ```bash
-bash scripts/dev-setup.sh --keys-only
 bash scripts/dev-setup.sh --build-only
 bash scripts/dev-setup.sh --stop
 docker compose -f docker-compose.yml -f docker-compose.local.yml logs -f backend
 ```
 
-Stop preserves PostgreSQL data and JWT keys. Rerunning setup reuses them.
+`--build-only` runs Gradle without Docker or a local `.env` file. `--stop`
+preserves both databases and the local `.env`.
 
-If a port is occupied, select alternatives:
+If the default backend or database port is occupied on first setup, select
+alternatives. Keycloak uses host port `8081`.
 
 ```bash
-BACKEND_PORT=8081 POSTGRES_PORT=5433 bash scripts/dev-setup.sh
+BACKEND_PORT=8082 POSTGRES_PORT=5433 bash scripts/dev-setup.sh
 ```
+
+If you move an existing backend to a different port, update `APP_BASE_URL` and
+the valid redirect URI for `mother-care-backend` in Keycloak.
 
 Set `ALLOWED_ORIGINS` to a comma-separated list to replace the default frontend
 origins. `POSTGRES_DB`, `POSTGRES_USER`, and `POSTGRES_PASSWORD` can also be set
 in the shell. Existing database volumes retain their original credentials; use
 the same credentials when restarting them.
 
-For running through an IDE instead of Docker, run `--keys-only`, start PostgreSQL,
-and set `AUTOAUTH_COOKIE_SECURE=false` in the local run configuration for HTTP.
+For an IDE run, configure the datasource and Keycloak URLs in the run
+configuration. Use `KEYCLOAK_INTERNAL_URL=http://localhost:8081` when the backend
+runs on the host, and set `AUTH_COOKIE_SECURE=false` for local HTTP.
 
 ## Deployment
 
-This script is for local development. Its build includes the local PEM resources
-in the application JAR. Do not deploy these local artifacts or use teammates'
-development keys in production. Production should load a separately managed,
-stable signing key from an external secret and use HTTPS with Secure cookies.
+Use deployment-specific URLs and secrets in production. Serve the application
+over HTTPS with Secure cookies.

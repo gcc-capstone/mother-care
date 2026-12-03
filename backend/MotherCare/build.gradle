@@ -20,6 +20,7 @@ repositories {
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
 	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	implementation 'org.springframework.boot:spring-boot-starter-security-oauth2-client'
 	compileOnly 'org.projectlombok:lombok'
 	annotationProcessor 'org.projectlombok:lombok'
 	runtimeOnly 'org.postgresql:postgresql'
@@ -30,7 +31,9 @@ dependencies {
 	testRuntimeOnly 'com.h2database:h2'
 	testAnnotationProcessor 'org.projectlombok:lombok'
 
-	implementation 'io.github.autosprings:autoauth:1.0.0'
+	implementation('io.github.autosprings:autoauth:1.0.1') {
+		exclude group: 'io.jsonwebtoken'
+	}
 }
 
 tasks.named('test') {

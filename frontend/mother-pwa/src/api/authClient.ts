@@ -3,23 +3,15 @@
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8080';
 const API_PREFIX = '/mother-care/api/v1';
 
-const AUTH_ROUTES = {
-    csrf: '/autoauth/csrf',
-    login: '/auth/login',
-    refresh: `${API_PREFIX}/auth/refresh`,
-    logout: '/auth/logout',
-} as const;
+export const signInUrl = `${API_BASE}/auth/start/mother`
 
 interface CsrfResponse {
     token: string;
     headerName: string;
 }
 
-export type RefreshResult = 'ok' | 'unauthorized' | 'offline';
-
 let csrfState: CsrfResponse | null = null;
 let csrfPromise: Promise<CsrfResponse> | null = null;
-let refreshPromise:  Promise<RefreshResult> | null = null;
 
 function normalizePath(path: string): string {
     return path.startsWith('/') ? path : `/${path}`;
@@ -38,7 +30,7 @@ export async function ensureCsrf(force = false): Promise<CsrfResponse> {
     if (csrfPromise && !force) return csrfPromise;
   
     csrfPromise = (async () => {
-      const res = await fetch(`${API_BASE}${AUTH_ROUTES.csrf}`, {
+      const res = await fetch(`${API_BASE}/autoauth/csrf`, {
         method: 'GET',
         credentials: 'include',
         cache: 'no-store',
@@ -58,41 +50,6 @@ export async function ensureCsrf(force = false): Promise<CsrfResponse> {
     return csrfPromise;
   }
 
-
-export async function refreshTokens(): Promise<RefreshResult> {
-    if (refreshPromise) return refreshPromise;
-  
-    refreshPromise = (async (): Promise<RefreshResult> => {
-      try {
-        const csrf = await ensureCsrf();
-        const res = await fetch(`${API_BASE}${AUTH_ROUTES.refresh}`, {
-          method: 'POST',
-          credentials: 'include',
-          headers: {
-            [csrf.headerName]: csrf.token,
-          },
-        });
-  
-        if (res.ok) {
-          // Re-sync CSRF in case refresh rotated the CSRF token
-          await ensureCsrf(true).catch(() => undefined);
-          return 'ok';
-        }
-  
-        if (res.status === 401 || res.status === 403) {
-          return 'unauthorized';
-        }
-  
-        return 'offline';
-      } catch {
-        return 'offline';
-      } finally {
-        refreshPromise = null;
-      }
-    })();
-  
-    return refreshPromise;
-  }
 
 /**
  * Runs prior to every request to the backend.
@@ -132,22 +89,9 @@ export async function motherApiFetch(path: string, init:RequestInit = {}): Promi
         throw new Error("This is filler to compile make a real error!!!!!")
     }
 
-    const authBypass = path === AUTH_ROUTES.csrf;
-
-    if (result.status === 401 && !authBypass) {
-        const status = await refreshTokens();
-
-        if (status === 'ok') {
-            try {
-                result = await send();
-            } catch {
-                throw new Error("This is filler make this a real error!1!!!!");
-            }
-        } else if (status === 'offline') {
-            // continue for now throw error
-        } else {
-            window.dispatchEvent(new Event('auth:session-expired'));
-        }
+    if (result.status === 401) {
+        csrfState = null;
+        window.dispatchEvent(new Event('auth:session-expired'));
     }
 
     return result;

@@ -1,0 +1,59 @@
+{
+  "realm": "mother-care",
+  "displayName": "Mother Care",
+  "enabled": true,
+  "loginTheme": "mother-care",
+  "adminTheme": "mother-care",
+  "accountTheme": "mother-care",
+  "roles": {
+    "realm": [
+      {
+        "name": "Mother"
+      },
+      {
+        "name": "Admin"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "mother-care-backend",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${KEYCLOAK_CLIENT_SECRET}",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": [
+        "${APP_BASE_URL}/login/oauth2/code/keycloak"
+      ],
+      "fullScopeAllowed": false,
+      "protocolMappers": [
+        {
+          "name": "mothercare-roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "mothercare_roles",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "false",
+            "userinfo.token.claim": "false",
+            "introspection.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "scopeMappings": [
+    {
+      "client": "mother-care-backend",
+      "roles": [
+        "Mother",
+        "Admin"
+      ]
+    }
+  ]
+}

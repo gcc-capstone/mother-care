@@ -1,9 +1,9 @@
 import type { CurrentUser } from '../types'
-import { mockResponse } from './http'
+import { motherApiFetchV1 } from './authClient'
 
-/** Who is signed in, or null if nobody is */
-export function getCurrentUser(): Promise<CurrentUser | null> {
-  // TODO(backend): needs a "current user" endpoint, e.g. GET /auth/me (return null on 401)
-  // To test the "no access" screen, change roles to ['Mother']
-  return mockResponse({ id: 'dev-admin', username: 'dev-admin', roles: ['Admin'] })
+export async function getCurrentUser(): Promise<CurrentUser | null> {
+  const response = await motherApiFetchV1('/auth/me', { cache: 'no-store' })
+  if (response.status === 401) return null
+  if (!response.ok) throw new Error(`Could not load current user (${response.status})`)
+  return response.json() as Promise<CurrentUser>
 }
