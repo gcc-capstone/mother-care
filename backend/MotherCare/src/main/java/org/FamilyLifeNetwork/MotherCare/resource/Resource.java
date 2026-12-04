@@ -2,31 +2,24 @@ package org.FamilyLifeNetwork.MotherCare.resource;
 
 import jakarta.persistence.*;
 import lombok.Getter;
-import lombok.Setter;
 import lombok.NoArgsConstructor;
-import lombok.AccessLevel;
 import java.util.List;
 
-import java.util.UUID;
-
 @Entity
-@Table(name = "resources", uniqueConstraints = @UniqueConstraint(columnNames = {"name", "category"}))
-// @Inheritance(strategy = InheritanceType.JOINED)
+@Table(name = "resources", uniqueConstraints = @UniqueConstraint(columnNames = {"name", "category", "countiesServed"}))
 @Getter
-@NoArgsConstructor //(access = AccessLevel.PROTECTED)
+@NoArgsConstructor
 public class Resource {
+    @EmbeddedId
+    private ResourceID resourceID;
+    // @Column(name = "name", nullable = false, length = 512)
+    // private String name;
 
-    @Id
-    private UUID id;
+    // @Column(name = "category", nullable = false, length = 512)
+    // private String category;
 
-    @Column(name = "name", nullable = false, length = 512)
-    private String name;
-
-    @Column(name = "category", nullable = false, length = 512)
-    private String category;
-
-    @Column(name = "county", nullable = false, length = 512)
-    private String county;
+    // @Column(name = "countiesServed", nullable = false, length = 512)
+    // private List<String> county;
 
     @Column(name = "address", nullable = true, length = 512)
     private String address;

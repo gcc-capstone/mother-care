@@ -7,8 +7,7 @@ import lombok.Getter;
 
 
 @Entity
-@Table(name = "parents", uniqueConstraints = @UniqueConstraint(columnNames = {"name", "category"}))
-// @Inheritance(strategy = InheritanceType.JOINED)
+@Table(name = "parents", uniqueConstraints = @UniqueConstraint(columnNames = {"UUID"}))
 @Getter
 public class Parent extends User{
     //Parent now has UUID, oidcIssuer, and oidcSubject from User class

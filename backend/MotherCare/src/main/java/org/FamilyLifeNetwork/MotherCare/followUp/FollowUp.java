@@ -4,19 +4,15 @@ package org.FamilyLifeNetwork.MotherCare.followUp;
 import org.FamilyLifeNetwork.MotherCare.parent.Parent;
 import jakarta.persistence.*;
 import lombok.Getter;
-import lombok.Setter;
 import lombok.NoArgsConstructor;
-import lombok.AccessLevel;
-import java.util.List;
 
 import java.util.UUID;
 import java.util.Date;
 
 @Entity
-@Table(name = "follow_ups", uniqueConstraints = @UniqueConstraint(columnNames = {"name", "category"}))
-// @Inheritance(strategy = InheritanceType.JOINED)
+@Table(name = "follow_ups", uniqueConstraints = @UniqueConstraint(columnNames = {"UUID"}))
 @Getter
-@NoArgsConstructor //(access = AccessLevel.PROTECTED)
+@NoArgsConstructor
 public class FollowUp {
 
     @Id
