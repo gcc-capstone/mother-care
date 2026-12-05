@@ -12,18 +12,20 @@ public interface GoalRepository extends JpaRepository<Goal, GoalID> {
     @Transactional
     @Modifying
     @Query(value = """
-            INSERT INTO goals (name, dueDate, category, parent, message)
-            VALUES (:name, :dueDate, :category, :parent, :message)
+            INSERT INTO goals (name, category, description, frequency, dueDate, assignedDate, completed)
+            VALUES (:name, :category, :description, :frequency, :dueDate, :assignedDate, :completed)
             ON CONFLICT (name, dueDate) DO NOTHING
             """, nativeQuery = true)
     void createGoalIfMissing(
             @Param("name") String name,
-            @Param("dueDate") java.util.Date dueDate,
             @Param("category") String category,
-            @Param("parent") String parent,
-            @Param("message") String message
+            @Param("description") String description,
+            @Param("frequency") String frequency,
+            @Param("dueDate") java.util.Date dueDate,
+            @Param("assignedDate") java.util.Date assignedDate,
+            @Param("completed") boolean completed
     );
 
-    //TODO: Add custom searches with postgres
+    //TODO: Add custom searches with postgres 
 
 }

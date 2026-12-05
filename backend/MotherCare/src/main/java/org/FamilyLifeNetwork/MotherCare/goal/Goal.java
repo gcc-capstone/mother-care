@@ -30,7 +30,8 @@ public class Goal {
     // @Column(name = "dueDate", nullable = false, length = 512)
     // private Date dueDate;
 
-    
+    @Column(name = "assignedDate", nullable = false)
+    private Date assignedDate;
 
     @Column(name = "completed", nullable = false)
     private boolean completed;
