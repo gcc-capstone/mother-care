@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 import java.util.Date;
 
 @Entity
-@Table(name = "goals", uniqueConstraints = @UniqueConstraint(columnNames = {"goalID"}))
+@Table(name = "goals")
 @Getter
 @NoArgsConstructor
 public class Goal {
@@ -30,7 +30,7 @@ public class Goal {
     // @Column(name = "dueDate", nullable = false, length = 512)
     // private Date dueDate;
 
-    @Column(name = "assignedDate", nullable = false)
+    @Column(name = "assigned_date", nullable = false)
     private Date assignedDate;
 
     @Column(name = "completed", nullable = false)

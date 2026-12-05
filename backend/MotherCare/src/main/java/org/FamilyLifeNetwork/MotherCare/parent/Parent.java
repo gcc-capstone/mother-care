@@ -7,7 +7,7 @@ import lombok.Getter;
 
 
 @Entity
-@Table(name = "parents", uniqueConstraints = @UniqueConstraint(columnNames = {"UUID"}))
+@DiscriminatorValue("PARENT")
 @Getter
 public class Parent extends User{
     //Parent now has UUID, oidcIssuer, and oidcSubject from User class

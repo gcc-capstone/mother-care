@@ -23,7 +23,7 @@ public interface FollowUpRepository extends JpaRepository<FollowUp, UUID> {
             @Param("id") UUID id,
             @Param("name") String name,
             @Param("wouldRecommend") boolean wouldRecommend,
-            @Param("parent") String parent,
+            @Param("parentID") String parent,
             @Param("message") String message,
             @Param("frequencyOfReminders") String frequencyOfReminders
     );

@@ -13,8 +13,8 @@ public interface ResourceRepository extends JpaRepository<Resource, ResourceID> 
     @Transactional
     @Modifying
     @Query(value = """
-            INSERT INTO resources (name, category, countiesServed, address, phoneNumber, website, prerequisites, hours, notes)
-            VALUES (:name, :category, :countiesServed, :address, :phoneNumber, :website, :prerequisites, :hours, :notes)
+            INSERT INTO resources (name, category, countiesServed, address, phone_number, website, prerequisites, hours, notes)
+            VALUES (:name, :category, :countiesServed, :address, :phone_number, :website, :prerequisites, :hours, :notes)
             ON CONFLICT (name, category, countiesServed) DO NOTHING
             """, nativeQuery = true)
     void createResourceIfMissing(
@@ -22,7 +22,7 @@ public interface ResourceRepository extends JpaRepository<Resource, ResourceID> 
             @Param("category") String category,
             @Param("countiesServed") String countiesServed,
             @Param("address") String address,
-            @Param("phoneNumber") String phoneNumber,
+            @Param("phone_number") String phone_number,
             @Param("website") String website,
             @Param("prerequisites") String prerequisites,
             @Param("hours") String hours,

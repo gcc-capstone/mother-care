@@ -25,7 +25,7 @@ public class FollowUp {
     private boolean category;
 
     @Column(name = "parent", nullable = false)
-    private Parent parent;
+    private String parent;
 
     @Column(name = "message", nullable = false)
     private String message;

@@ -24,7 +24,7 @@ public class Resource {
     @Column(name = "address", nullable = true, length = 512)
     private String address;
 
-    @Column(name = "phoneNumber", nullable = true, length = 11)
+    @Column(name = "phone_number", nullable = true, length = 11)
     private String phoneNumber;
 
     @Column(name = "website", nullable = true, length = 512)
