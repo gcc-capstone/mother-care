@@ -12,7 +12,8 @@ import java.util.HashSet;
 
 @Entity
 @Table(name = "users", uniqueConstraints = @UniqueConstraint(columnNames = {"oidc_issuer", "oidc_subject"}))
-// @Inheritance(strategy = InheritanceType.JOINED)
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "user_type")
 @Getter
 @NoArgsConstructor //(access = AccessLevel.PROTECTED)
 public class User {
