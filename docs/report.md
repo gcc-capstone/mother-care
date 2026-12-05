@@ -170,13 +170,11 @@ Figure 2 shows that assigning a form to a parent after publishing it was a pain 
 ##### Form Creation to Assignment Improvement
 
 ![alt text](image-4.png)
-
 Figure 3. The page users were taken to after creating a form in UI Version 1.0.
 
 In UI Version 1.0, the user was taken to the Previous Forms tab after creating a new form as shown in Figure 3. The UI testing results in Section 5 show that this flow made it difficult and confusing for test users to assign a form after creating one. To correct this issue, three changes were implemented in UI Version 2.0.
 
 ![alt text](image-5.png)
-
 Figure 4. The page users are taken to after creating a form in UI Version 2.0.
 
 In UI Version 2.0, users are taken to the Assignments tab after creating a form, correcting the confusing flow that users mentioned in UI testing. The user is taken to the default forms page tab which is much more conventional. 
@@ -195,6 +193,6 @@ The third change, shown underlined in Figure 4, is that the newly created form i
 
 [4] BetterHelp - get matched with a therapist by filling out the questionare. (n.d.). https\://www\.betterhelp\.com/
 
-[5] Life.Church - (2008) Bible App [Mobile App]. https\://www\.bible\.com/app
+[5] Life.Church. (2008) Bible App [Mobile App]. https\://www\.bible\.com/app
 
 [6] Google Forms - Google. (n.d.). Google Forms. https://www.google.com/forms/
