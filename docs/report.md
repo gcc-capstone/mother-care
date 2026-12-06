@@ -116,6 +116,14 @@ MotherCare would benefit from Incorporating a similar structure. The main focus 
 
 However, while the Bible App [5] prioritizes digital resources in their discover process, MotherCare would prioritize discovering physcial resources as it is created for a local ministry. The seperation but inclusion of digital resources with physical resources as in the discover resources function of the Bible App will help meet the needs of the mothers in a wholistic but organized manner.
 
+### Google Forms
+Google Forms [6] allows creation and customization of forms and form questions, with 12 different question types (Figure 1).
+
+MotherCare would prioritize the question types that FamilyLife already requires for their forms (i.e. short answer, paragraph, multiple choice, and checkboxes). However, we also want to take UI inspiration from other Google Form [6] question types to add extra support to MotherCare Forms. Another UI feature that MotherCare would ensure to copy from Google Forms [6] is the ease of rearranging the question order. Google Forms [6] has a collection of small boxes at the top of each question (Figure 1) that when clicked and held allows the user to drag and drop questions instead of deleting and recreating questions for a different order. MotherCare's UI will follow this idea of flexibility and creation, ensuring that questions and options can be reordered easily with obvious signals, such as Google Forms' [6] boxes.
+
+*Figure 1: Google Forms Sample Question*
+![alt text](GoogleFormSampleQuestion.png)
+
 ### Personalized Mood Trends and Follow-ups
 
 Smit and Snippe [7] use EWMA (exponentially weighted moving average) charts to find increases in self-reported restelessness. EWMA gives larger weight to more recent entires, which help reveal the usual pattern for each individual. Their study looks at check-ins per day in a clinical population. MotherCare could explore the same method with its daily mood rating to offer support, encouragement, and couselor follow-ups. 
@@ -214,5 +222,7 @@ The uesr also is given 3 options now, back to forms if this was an accidental ch
 [4] BetterHelp - get matched with a therapist by filling out the questionare. (n.d.). https\://www\.betterhelp\.com/
 
 [5] Life.Church. (2008) Bible App [Mobile App]. https\://www\.bible\.com/app
+
+[6] Google Forms - Google. (n.d.). Google Forms. https://www.google.com/forms/
 
 [7] Smit, A. C., & Snippe, E. (2023). Real-time monitoring of increases in restlessness to assess idiographic risk of recurrence of depressive symptoms. Psychological Medicine, 53(11), 5060–5069. https://doi.org/10.1017/S0033291722002069
