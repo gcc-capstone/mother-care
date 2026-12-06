@@ -116,6 +116,65 @@ MotherCare would benefit from Incorporating a similar structure. The main focus 
 
 However, while the Bible App [5] prioritizes digital resources in their discover process, MotherCare would prioritize discovering physcial resources as it is created for a local ministry. The seperation but inclusion of digital resources with physical resources as in the discover resources function of the Bible App will help meet the needs of the mothers in a wholistic but organized manner.
 
+## 5. Results from User Testing of UI Version 1.0
+
+### Testing Procedure
+
+Table 1. Tasks tested
+![alt text](image-1.png)
+
+For our UI testing, we asked users to complete six different tasks. Table 1 shows each parent task and adminstrator task tested. The tasks that user's tested on the administrator side were assigning a resource to a parent, and creating a form and assigning it to a parent. The tasks that we had users test on the parent side were providing feedback on a resource, interacting with daily encouragement, filling out a form, and finding a diaper bank resource. Each team member had their test users complete a unique task in addition to the shared task which all test users completed. The task that we selected for all testers to perform was finding a diaper resource bank on the parent application. 
+
+We conducted testing by briefly describing the task to the test users and observing their actions and feedback as they completed the task in two ways. 
+
+The first way we gathered feedback from the test users as they completed the task was through observation and questions. As the users completed their task, we watched how they navigated the interface, we listened for points of frustration and we marked down any sticking points in the process. If users needed assistance to complete the task, we noted how we helped them in the testing results. After the user completed the task, we asked them a couple of questions. For every task, we asked the users to rate ease-of-use from 1-10. Each team member asked test users at least one additional question in addition to the standard usability question. This manual feedback was useful for gathering the user's thoughts and seeing whether the UI flowed well and matched their expectations.
+
+The second way we gathered results from user testing was through click tracking. We implemented a system that tracked the route that the users took through the interface as they completed their tasks and recorded the time it took for each part of the process. This feedback was especially useful for seeing when users took different paths to get to the same location, or when it took users longer than expected to complete a particular portion of a task. 
+
+### Participants
+
+![alt text](image.png)
+Figure 1. Tester counts.
+
+Figure 1 shows the total number of UI testers, and the number of testers who tested parent side and admin side tasks. There were 15 total testers, with 9 testing tasks on the parent application and 6 testing tasks on the administrator side. The test users were all college students with no relation to the client. Many test users were Computer Science students with stronger technical knowledge than most intended users will have. 
+
+### Results
+
+#### Parent Tasks
+
+##### 1. Finding a Diaper Resource
+
+Users found it intuitive and easy to find a diaper resource. Users said that the way tabs were organized made it very clear where to find resources and the diaper category allowed them to quickly pin down the exact resource they needed. 
+
+#### Administrator Tasks
+
+##### 1. Creating and Assigning a Form
+
+While users were completing the task, we observed that finding the forms tab and creating a form went smoothly. However, users struggled to assign a form to the specified parent once the new form was created. 
+
+![alt text](image-3.png)
+Figure 2. Click tracking data from form publishing to form assignment to a mother across three test users.
+
+Figure 2 shows that assigning a form to a parent after publishing it was a pain point for multiple users. One user took 52 seconds just to complete this part of the process. This user noted that the form Assignments tab is the default forms page tab, but once a form is created, the user is taken to the Previous Forms tab. This confused the user since they were expecting to be taken back to the default tab, the Assignments tab. The click tracking path in Figure 2 shows that the user searched across multiple parts of the interface until finally finding the form assignment tab and completing the task. The user said that it took them a while to realize that the Forms page had two seperate tabs which frustrated them and greatly delayed their completion of the task. 
+
+## 6. Improvements from UI Version 1.0 to Version 2.0
+
+##### Form Creation to Assignment Improvement
+
+![alt text](image-4.png)
+Figure 3. The page users were taken to after creating a form in UI Version 1.0.
+
+In UI Version 1.0, the user was taken to the Previous Forms tab after creating a new form as shown in Figure 3. The UI testing results in Section 5 show that this flow made it difficult and confusing for test users to assign a form after creating one. To correct this issue, three changes were implemented in UI Version 2.0.
+
+![alt text](image-5.png)
+Figure 4. The page users are taken to after creating a form in UI Version 2.0.
+
+In UI Version 2.0, users are taken to the Assignments tab after creating a form, correcting the confusing flow that users mentioned in UI testing. The user is taken to the default forms page tab which is much more conventional. 
+
+As seen circled in Figure 4, the Forms page tabs are also much more visually prominent. This resolves the problem users stated that it was unclear that the Forms page has multiple tabs. Since the tab selection is much larger and distinguished from the rest of the page, users will have a much easier time navigating the page and finding what they need. 
+
+The third change, shown underlined in Figure 4, is that the newly created form is automatically selected to apply to a parent. This speeds up the common workflow of creating a form and assigning it to a parent. 
+
 ## 10. Bibliography
 
 [1] Findhelp.org by Findhelp - search and connect to Social Care. findhelp.org. (n.d.). https\://www\.findhelp.org/
