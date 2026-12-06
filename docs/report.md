@@ -62,7 +62,7 @@ On Friday afternoon Lisa is preparing for a Q3 community impact report for Famil
 
 ### Task 10: Mothers Can Record How They're Feeling Daily
 
-On Wednesday night after putting her child to bed, Jan sits down to log her daily mood. She records her mood as Low. The Counselor receives a message that Jan's mood has been trending downward and is now low. The Counselor looks at Jan's mood over the past month to confirm the trend, and decides to send a check-in to see if Jan needs help.
+On Wednesday night after putting her child to bed, Jan sits down to log her daily mood. She records her mood as Low. The counselor receives a message that Jan's mood has been trending downward and is now low. The counselor looks at Jan's mood over the past month to confirm the trend and decides to send a check-in to see if Jan needs help.
 
 ### Task 11: Admins Assign Forms
 
@@ -128,13 +128,13 @@ MotherCare would prioritize the question types that FamilyLife already requires 
 
 Smit and Snippe [7] use EWMA (exponentially weighted moving average) charts to find increases in self-reported restelessness. EWMA gives larger weight to more recent entires, which help reveal the usual pattern for each individual. Their study looks at check-ins per day in a clinical population. MotherCare could explore the same method with its daily mood rating to offer support, encouragement, and couselor follow-ups. 
 
-MotherCare could use the latest mood rating and the EWMA trend to choose daily encouragement. For example, if a mother has labelled their mood as Okay for a few days MotherCare could offer small next steps or automated goals to try and increase the mood. If she reports Okay after a rough patch or low days the app could acknowledge that improvement. It could also track if they usually log their mood and suddenly stop.
+MotherCare could use the latest mood rating and the EWMA trend to choose daily encouragement. For example, if a mother has labeled their mood as Okay for a few days,MotherCare could offer small next steps or automated goals to try and increase the mood. If she reports Okay after a rough patch or low days, the app could acknowledge that improvement. It could also track if they usually log their mood and suddenly stop.
 
 For counselor follow-ups, MotherCare could test a downward CUSUM or Standard Deviation (Bollinger Bands) strategy to track whether ratings get below and stay below their usual levels or mood check-in reporting has stopped abruptly. When a pattern reaches a threshold, the app would notify counselors, allowing them to view the mothers mood chart, trends, most recent feedback / form responses and decide to proactively send a check-in. 
 
-The weights and rules when encouragement or check-ins are sent can be changed and learned from a Logistic Regression model. The inputs could be mood ratings, the slop of EWMA, CUSUM score, then label whether the counselor found it worth reaching out at those levels for the Label. Secondly whether or not mothers' mood improved after encouragement / the proactive check-in.
+The weights and rules when encouragement or check-ins are sent can be changed and learned from a Logistic Regression model. The inputs could be mood ratings, the slope of EWMA, CUSUM score, and then results are labeled whether the counselor found it worth reaching out at those levels for the Label or whether or not mothers' mood improved after encouragement / the proactive check-in.
 
-One concern for MotherCare through this is with 1 check-in per day and no back data for the user (Prior Population would take place). It will take some time for the model and rules to have an accurate baseline for each specific user. EWMA helps learn this over time but would take approximately a month of active daily feedback from the user to become personalized.
+One concern for MotherCare through this is 1 check-in per day and no back data for the user (Prior Population would take place). It will take some time for the model and rules to have an accurate baseline for each specific user. EWMA helps learn this over time but would take approximately a month of active daily feedback from the user to become personalized.
 
 ## 5. Results from User Testing of UI Version 1.0
 
@@ -143,13 +143,13 @@ One concern for MotherCare through this is with 1 check-in per day and no back d
 Table 1. Tasks tested
 ![alt text](image-1.png)
 
-For our UI testing, we asked users to complete six different tasks. Table 1 shows each parent task and adminstrator task tested. The tasks that user's tested on the administrator side were assigning a resource to a parent, and creating a form and assigning it to a parent. The tasks that we had users test on the parent side were providing feedback on a resource, interacting with daily encouragement, filling out a form, and finding a diaper bank resource. Each team member had their test users complete a unique task in addition to the shared task which all test users completed. The task that we selected for all testers to perform was finding a diaper resource bank on the parent application. 
+For our UI testing, we asked users to complete six different tasks. Table 1 shows each parent task and adminstrator task tested. The tasks that users tested on the administrator side were assigning a resource to a parent and creating a form and assigning it to a parent. The tasks that we had users test on the parent side were providing feedback on a resource, interacting with daily encouragement, filling out a form, and finding a diaper bank resource. Each team member had their test users complete a unique task. 
 
 We conducted testing by briefly describing the task to the test users and observing their actions and feedback as they completed the task in two ways. 
 
-The first way we gathered feedback from the test users as they completed the task was through observation and questions. As the users completed their task, we watched how they navigated the interface, we listened for points of frustration and we marked down any sticking points in the process. If users needed assistance to complete the task, we noted how we helped them in the testing results. After the user completed the task, we asked them a couple of questions. For every task, we asked the users to rate ease-of-use from 1-10. Each team member asked test users at least one additional question in addition to the standard usability question. This manual feedback was useful for gathering the user's thoughts and seeing whether the UI flowed well and matched their expectations.
+The first way we gathered feedback from the test users as they completed the task was through observation and questions. As the users completed their task, we watched how they navigated the interface, listened for points of frustration, and marked down any sticking points in the process. If users needed assistance to complete the task, we noted how we helped them in the testing results. After the user completed the task, we asked them a couple of questions. For every task, we asked the users to rate ease-of-use from 1-10 (1 being impossible and 10 being simple and clear). Each team member also asked if there was anything about the application they found confusing or difficult. This manual feedback was useful for gathering the user's thoughts and seeing whether the UI flowed well and matched their expectations.
 
-The second way we gathered results from user testing was through click tracking. We implemented a system that tracked the route that the users took through the interface as they completed their tasks and recorded the time it took for each part of the process. This feedback was especially useful for seeing when users took different paths to get to the same location, or when it took users longer than expected to complete a particular portion of a task. 
+The second way we gathered results from user testing was through click tracking. We implemented a system that tracked the route that the users took through the interface as they completed their tasks and recorded the time it took for each part of the process. This feedback was especially useful for seeing when users took different paths to get to the same location or when it took users longer than expected to complete a particular portion of a task. 
 
 ### Participants
 
@@ -160,17 +160,24 @@ Figure 1 shows the total number of UI testers, and the number of testers who tes
 
 ### Results
 
+The tasks of recommending a resource, parent form completion and submission, and completing daily goals did not yield interesting results that affected UI 2.0.
+
 #### Parent Tasks
 
 ##### 1. Finding a Diaper Resource
 
 Users found it intuitive and easy to find a diaper resource. Users said that the way tabs were organized made it very clear where to find resources and the diaper category allowed them to quickly pin down the exact resource they needed. 
 
+#### 2. Leaving Feedback on a Resource
+
+Users had trouble finding where to leave feedback, and only one tester noticed the option to have the counselor follow up. Testers also found the rating system difficult, as it was complex for the users to input a rating rather than have a selection of ratings. 
+
 #### Administrator Tasks
 
 ##### 1. Creating and Assigning a Form
 
 While users were completing the task, we observed that finding the forms tab and creating a form went smoothly. However, users struggled to assign a form to the specified parent once the new form was created. 
+
 
 ![alt text](image-3.png)
 Figure 2. Click tracking data from form publishing to form assignment to a mother across three test users.
@@ -207,9 +214,9 @@ Figure 6. The form submission confirmation page in UI Version 2.0.
 
 In UI Version 2.0, users are taken to a more interactive and detailed page. This new page tells them more and necessary information concerning what can happen to their profile based on responses to the form.
 
-The extra information this change carries is letting the User know what changed in their profile. As seen in Figure 6, the user changed their phone number, the mother is shown a before and after, as well as three clear options on what to do with this to direct profile changes. This extra pop up serves multiple purposes, it allows the User to double check their answers have more control of their profile and personal information.
+The extra information this change carries is letting the User know what changed in their profile. As seen in Figure 6, the user changed their phone number, the mother is shown a before and after, as well as three clear options on what to do with this to direct profile changes. This extra pop up serves multiple purposes, it allows the user to double check their answers have more control of their profile and personal information.
 
-The user also is given 3 options now, back to forms if this was an accidental change or the new information is incorrect. Submit Form without saving profile, this gives them the option if its a one time temporary change. Lastly there is Submit and Update Profile, this takes the detected change and updates her app wide profile and information automatically on submission of the form. This is an important change since the mothers data is quickly and ever changing, and going through a profile view can become a lot of added headache.
+The user also is given 3 options now. This first is back to forms if this was an accidental change or the new information is incorrect. The second is Submit Form without saving profile, which gives them the option if it's a one time temporary change. Lastly, there is Submit and Update Profile option, which takes the detected change and updates the user's profile and information automatically on submission of the form. This is an important change since the mother's data is quickly and ever changing and going through a profile view can become a lot of added headache.
 
 ## 10. Bibliography
 
