@@ -124,6 +124,18 @@ MotherCare would prioritize the question types that FamilyLife already requires 
 *Figure 1: Google Forms Sample Question*
 ![alt text](GoogleFormSampleQuestion.png)
 
+### Personalized Mood Trends and Follow-ups
+
+Smit and Snippe [7] use EWMA (exponentially weighted moving average) charts to find increases in self-reported restelessness. EWMA gives larger weight to more recent entires, which help reveal the usual pattern for each individual. Their study looks at check-ins per day in a clinical population. MotherCare could explore the same method with its daily mood rating to offer support, encouragement, and couselor follow-ups. 
+
+MoreCare could use the latest mood rating and the EWMA trend to choose daily encouragement. ex. if a mother has labelled their mood as Okay for a few days MotherCare could offer small next steps or automated goals to try and increase the mood. If she reports Okay after a rough patch or low days the app could acknowledge that improvement. It could also track if they usually log their mood and suddenly stop.
+
+For counselor follow-ups, MotherCare could test a downward CUSUM or Standard Deviation (Bollinger Bands) strategy to track whether rating get below and stay below where they're usual levels or mood check-in reporting has stopped abruptly. When a pattern reaches a threshold, the app would notify counselors, allowing them to view the mothers mood chart, trends, most recent feedback / form responses and decide to proactively send a check-in. 
+
+The weights and rules when encouragement or check-ins are sent can be changed and learned from a Logistic Regression model. The inputs could be mood ratings, the slop of EWMA, CUSUM score, then label whether the counselor found it worth reaching out at those levels for the Label. Secondly whether or not mothers mood improved after encouragement / the proactive check-in.
+
+One concern for MotherCare through this is with 1 check-in per day and no back data for the user (Prior Population would take place). It will take some time for the model / rules to have an accurate baseline for each specific user. EWMA helps learn this over time but would take ~a month of active daily feedback from the user to become personalized.
+
 ## 5. Results from User Testing of UI Version 1.0
 
 ### Testing Procedure
@@ -183,6 +195,22 @@ As seen circled in Figure 4, the Forms page tabs are also much more visually pro
 
 The third change, shown underlined in Figure 4, is that the newly created form is automatically selected to apply to a parent. This speeds up the common workflow of creating a form and assigning it to a parent. 
 
+##### Auto Update Mother Profile from Form Submission
+
+![alt text](image-6.png)
+Figure 5. The form submission confirmation page in UI Version 1.0.
+
+In UI Version 1.0, the user was taken to a generic and ambiguous confirmation page. There were multiple functions capable of doing each task, a back at the top left which went back to forms tab. A "Back to Forms" which aslo went back to the forms tab. Lastly a Edit Response to change form answers. To correct this many changes were implemented in UI Version 2.0.
+
+![alt text](image-7.png)
+Figure 6. The form submission confirmation page in UI Version 2.0.
+
+In UI Version 2.0, users are taken to a more interactive and detailed page. This new page tells them more and necessary information concerning what can happen to their profile based on responses to the form.
+
+The extra information this change carries is letting the User know what changed in their profile. As seen in Figure 6, the user changed their phone number, the mother is shown a before and after, as well as three clear options on what to do with this to direct profile changes. This extra pop up serves multiple purposes, it allows the User to double check their answers have more control of their profile and personal information.
+
+The uesr also is given 3 options now, back to forms if this was an accidental change or the new information is incorrect. Submit Form without saving profile, this gives them the option if its a one time temporary change. Lastly there is Submit and Update Profile, this takes the detected change and updates her app wide profile and information automatically on submission of the form. This is an important change since the mothers data is quickly and ever changing, and going through a profile view can become a lot of added headache.
+
 ## 10. Bibliography
 
 [1] Findhelp.org by Findhelp - search and connect to Social Care. findhelp.org. (n.d.). https\://www\.findhelp.org/
@@ -196,3 +224,5 @@ The third change, shown underlined in Figure 4, is that the newly created form i
 [5] Life.Church. (2008) Bible App [Mobile App]. https\://www\.bible\.com/app
 
 [6] Google Forms - Google. (n.d.). Google Forms. https://www.google.com/forms/
+
+[7] Smit, A. C., & Snippe, E. (2023). Real-time monitoring of increases in restlessness to assess idiographic risk of recurrence of depressive symptoms. Psychological Medicine, 53(11), 5060–5069. https://doi.org/10.1017/S0033291722002069
