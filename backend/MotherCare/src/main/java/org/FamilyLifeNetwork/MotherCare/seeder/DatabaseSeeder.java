@@ -21,25 +21,29 @@ public class DatabaseSeeder implements CommandLineRunner {
         this.followUpRepository = followUpRepository;
         this.goalRepository = goalRepository;
     }
-
+    //TODO: only when the database is empty.
     @Override
     public void run(String... args) throws Exception {
         // Add resources from actual documents
         Resource theSparrowsNest = new Resource();
-        theSparrowsNest.setResourceID(new ResourceID("The Sparrow's Nest", category.CLOTHING, List.of(counties.ALLEGHANY)));
+        theSparrowsNest.setName("The Sparrow's Nest");
+        theSparrowsNest.setCategory(List.of(category.CLOTHING));
+        theSparrowsNest.setCountiesServed(List.of(counties.ALLEGHANY));
         theSparrowsNest.setWebsite("https://www.avaoc.org/programs/sparrowsnest/");
-        theSparrowsNest.setPhoneNumber("(724) 226-0606");
+        theSparrowsNest.setPhoneNumber("7242260606");
         theSparrowsNest.setHours(List.of("Wednesday: 1-4pm"));
         resourceRepository.save(theSparrowsNest);
         
         Resource westmorlandIntermediateUnit7 = new Resource();
-        westmorlandIntermediateUnit7.setResourceID(new ResourceID("Westmoreland Intermediate Unit 7 - Early Childhood", category.CHILD_BEHAVIOR, List.of(counties.WESTMORELAND)));
+        westmorlandIntermediateUnit7.setName("Westmoreland Intermediate Unit 7 - Early Childhood");
+        westmorlandIntermediateUnit7.setCategory(List.of(category.CHILD_BEHAVIOR));
+        westmorlandIntermediateUnit7.setCountiesServed(List.of(counties.WESTMORELAND));
         westmorlandIntermediateUnit7.setWebsite("https://www.westmoreland.k12.pa.us/");
-        westmorlandIntermediateUnit7.setPhoneNumber("724-836-2460");
+        westmorlandIntermediateUnit7.setPhoneNumber("7248362460");
         westmorlandIntermediateUnit7.setAddress("102 Equity Drive, Greensburg, PA 15601");
         resourceRepository.save(westmorlandIntermediateUnit7);
         // Add follow-ups 
-        
+
         // Add goals
     }
 

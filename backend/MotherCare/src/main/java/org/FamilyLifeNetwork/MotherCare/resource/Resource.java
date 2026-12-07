@@ -15,22 +15,25 @@ import lombok.Setter;
 @NoArgsConstructor
 public class Resource {
     
-    @EmbeddedId
-    private ResourceID resourceID;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    Long id;
     
-    // @Column(name = "name", nullable = false, length = 512)
-    // private String name;
+    @Column(name = "name", nullable = false, length = 512)
+    private String name;
 
-    // @Column(name = "category", nullable = false, length = 512)
-    // private category category;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "category", nullable = false, length = 512)
+    private List<category> category;
 
-    // @Column(name = "countiesServed", nullable = false, length = 512)
-    // private List<String> county;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "countiesServed", nullable = false, length = 512)
+    private List<counties> countiesServed;
 
     @Column(name = "address", nullable = true, length = 512)
     private String address;
 
-    @Column(name = "phone_number", nullable = true, length = 11)
+    @Column(name = "phone_number", nullable = true, length = 12)
     private String phoneNumber;
 
     @Column(name = "website", nullable = true, length = 512)
