@@ -4,19 +4,25 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import java.util.List;
+import lombok.Setter;
+
+
 
 @Entity
-@Table(name = "resources", uniqueConstraints = @UniqueConstraint(columnNames = {"name", "category", "countiesServed"}))
+@Table(name = "resources")
 @Getter
+@Setter
 @NoArgsConstructor
 public class Resource {
+    
     @EmbeddedId
     private ResourceID resourceID;
+    
     // @Column(name = "name", nullable = false, length = 512)
     // private String name;
 
     // @Column(name = "category", nullable = false, length = 512)
-    // private String category;
+    // private category category;
 
     // @Column(name = "countiesServed", nullable = false, length = 512)
     // private List<String> county;
