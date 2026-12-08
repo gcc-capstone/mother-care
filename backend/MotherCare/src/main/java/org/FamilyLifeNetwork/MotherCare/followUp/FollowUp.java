@@ -4,29 +4,34 @@ package org.FamilyLifeNetwork.MotherCare.followUp;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
+
 import org.FamilyLifeNetwork.MotherCare.parent.Parent;
 
-import java.util.UUID;
 import java.util.Date;
 
 @Entity
-@Table(name = "follow_ups", uniqueConstraints = @UniqueConstraint(columnNames = {"UUID"}))
+@Table(name = "follow_ups")
 @Getter
+@Setter 
 @NoArgsConstructor
 public class FollowUp {
 
     @Id
-    private UUID id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "name", nullable = false)
+    private String name;
 
     @Column(name = "dueDate", nullable = false, length = 512)
-    private Date name;
+    private Date dueDate;
 
     @Column(name = "wouldRecommend", nullable = false)
-    private boolean category;
+    private boolean wouldRecommend;
 
-    @Column(name = "parent", nullable = false)
     @ManyToOne 
-    @JoinColumn(name = "id")
+    @JoinColumn(name = "parent_id")
     private Parent parent;
 
     @Column(name = "message", nullable = false)
@@ -34,5 +39,11 @@ public class FollowUp {
 
     @Column(name = "frequencyOfReminders", nullable = false)
     private String frequencyOfReminders;
+
+    @Column(name = "assigned_date", nullable = false)
+    private Date assignedDate;
+
+    @Column(name = "feedback", nullable = true)
+    private String feedback;
 
 }

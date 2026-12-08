@@ -4,18 +4,20 @@ import org.FamilyLifeNetwork.MotherCare.user.User;
 
 import jakarta.persistence.*;
 import lombok.Getter;
+import lombok.Setter;
 
 
 @Entity
 @DiscriminatorValue("PARENT")
 @Getter
+@Setter 
 public class Parent extends User{
     //Parent now has UUID, oidcIssuer, and oidcSubject from User class
 
     @Column(name = "name", nullable = false, length = 512)
     private String name;
 
-    @Column(name = "phoneNumber", nullable = false, length = 512)
+    @Column(name = "phone_number", nullable = false, length = 512)
     private String phoneNumber;
 
     @Column(name = "household_size", nullable = false)
