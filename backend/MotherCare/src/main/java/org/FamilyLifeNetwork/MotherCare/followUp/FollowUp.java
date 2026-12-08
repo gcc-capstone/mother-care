@@ -4,6 +4,7 @@ package org.FamilyLifeNetwork.MotherCare.followUp;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.FamilyLifeNetwork.MotherCare.parent.Parent;
 
 import java.util.UUID;
 import java.util.Date;
@@ -23,9 +24,10 @@ public class FollowUp {
     @Column(name = "wouldRecommend", nullable = false)
     private boolean category;
 
-    //TODO: Change the parent field to a foreign key relationship with the Parent entity instead of a String. 
     @Column(name = "parent", nullable = false)
-    private String parent;
+    @ManyToOne 
+    @JoinColumn(name = "id")
+    private Parent parent;
 
     @Column(name = "message", nullable = false)
     private String message;

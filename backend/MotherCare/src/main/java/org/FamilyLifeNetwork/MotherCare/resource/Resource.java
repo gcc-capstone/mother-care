@@ -9,7 +9,7 @@ import lombok.Setter;
 
 
 @Entity
-@Table(name = "resources")
+@Table(name = "resources", uniqueConstraints = {@UniqueConstraint(columnNames = {"name", "category", "countiesServed"})})
 @Getter
 @Setter
 @NoArgsConstructor

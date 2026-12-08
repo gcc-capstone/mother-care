@@ -25,7 +25,8 @@ public class DatabaseSeeder implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
         // Add resources from actual documents
-        Resource theSparrowsNest = new Resource();
+        if (resourceRepository.count() == 0) {
+            Resource theSparrowsNest = new Resource();
         theSparrowsNest.setName("The Sparrow's Nest");
         theSparrowsNest.setCategory(List.of(category.CLOTHING));
         theSparrowsNest.setCountiesServed(List.of(counties.ALLEGHANY));
@@ -42,6 +43,8 @@ public class DatabaseSeeder implements CommandLineRunner {
         westmorlandIntermediateUnit7.setPhoneNumber("7248362460");
         westmorlandIntermediateUnit7.setAddress("102 Equity Drive, Greensburg, PA 15601");
         resourceRepository.save(westmorlandIntermediateUnit7);
+        }
+        
         // Add follow-ups 
 
         // Add goals
