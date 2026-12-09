@@ -7,7 +7,7 @@
 
 ## Validation
 
-- **Change** — `feature/wrangler-cloudflare` against `origin/main`.
+- **Change** — [PR #69](https://github.com/gcc-capstone/mother-care/pull/69), `feature/wrangler-cloudflare` into `main`.
 - **Tested revision** — `d57d9c11164e10ab1b03b4cbe26c2592fb94bb99` with both uncommitted Wrangler configs copied into an isolated source tree. The documentation was reviewed in the working checkout.
 - **Environment** — WSL2, Node `24.21.0`, npm `11.19.0`, and Wrangler `4.150.0`. Both configs use compatibility date `2026-10-13`, which the local runtime supports.
 - **Synthetic inputs** — `VITE_API_BASE_URL=https://api.example.test`. The checks used static builds and HTTP requests to loopback. No accounts or records were required.
