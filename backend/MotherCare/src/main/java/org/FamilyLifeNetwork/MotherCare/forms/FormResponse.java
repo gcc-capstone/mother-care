@@ -9,6 +9,8 @@ import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 import org.FamilyLifeNetwork.MotherCare.parent.Parent;
 
+import java.util.Date;
+
 @Entity
 @Table(name = "form_responses")
 @Getter
@@ -31,6 +33,8 @@ public class FormResponse {
     @JoinColumn(name = "parent_id")
     private Parent parent;
 
+    @Column(name = "submitted_date", nullable = false)
+    private Date submittedDate;
     
 
 
