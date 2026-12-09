@@ -1,0 +1,8 @@
+{
+  "name": "mother-care-pwa",
+  "compatibility_date": "2026-10-13",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
