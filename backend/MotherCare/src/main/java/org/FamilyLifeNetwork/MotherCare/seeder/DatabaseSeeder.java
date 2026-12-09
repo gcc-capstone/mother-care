@@ -46,7 +46,7 @@ public class DatabaseSeeder implements CommandLineRunner {
                 3,
                 "demo.parent@example.invalid");
         }
-        // Add resources from actual documents
+
         if (resourceRepository.count() == 0) {
             Resource theSparrowsNest = new Resource();
             theSparrowsNest.setName("The Sparrow's Nest");
@@ -55,20 +55,19 @@ public class DatabaseSeeder implements CommandLineRunner {
             theSparrowsNest.setWebsite("https://www.avaoc.org/programs/sparrowsnest/");
             theSparrowsNest.setPhoneNumber("7242260606");
             theSparrowsNest.setHours(List.of("Wednesday: 1-4pm"));
+            theSparrowsNest.setAddress("1917 Freeport Road, Natrona Heights, PA 15065");
             resourceRepository.save(theSparrowsNest);
-        
-        Resource westmorlandIntermediateUnit7 = new Resource();
-        westmorlandIntermediateUnit7.setName("Westmoreland Intermediate Unit 7 - Early Childhood");
-        westmorlandIntermediateUnit7.setCategory(List.of(category.CHILD_BEHAVIOR));
-        westmorlandIntermediateUnit7.setCountiesServed(List.of(counties.WESTMORELAND));
-        westmorlandIntermediateUnit7.setWebsite("https://www.westmoreland.k12.pa.us/");
-        westmorlandIntermediateUnit7.setPhoneNumber("7248362460");
-        westmorlandIntermediateUnit7.setAddress("102 Equity Drive, Greensburg, PA 15601");
-        resourceRepository.save(westmorlandIntermediateUnit7);
+
+            Resource westmorlandIntermediateUnit7 = new Resource();
+            westmorlandIntermediateUnit7.setName("Westmoreland Intermediate Unit 7 - Early Childhood");
+            westmorlandIntermediateUnit7.setCategory(List.of(category.CHILD_BEHAVIOR));
+            westmorlandIntermediateUnit7.setCountiesServed(List.of(counties.WESTMORELAND));
+            westmorlandIntermediateUnit7.setWebsite("https://www.westmoreland.k12.pa.us/");
+            westmorlandIntermediateUnit7.setPhoneNumber("7248362460");
+            westmorlandIntermediateUnit7.setAddress("102 Equity Drive, Greensburg, PA 15601");
+            resourceRepository.save(westmorlandIntermediateUnit7);
         }
-        
-        
-        // Add goals
+
         if (goalRepository.count() == 0) {
             Goal multivitaminGoal = new Goal();
             multivitaminGoal.setName("Take a daily multivitamin");
@@ -93,7 +92,6 @@ public class DatabaseSeeder implements CommandLineRunner {
             goalRepository.save(visitSparrowsNestGoal);
         }
 
-        // Add follow-ups 
         if (followUpRepository.count() == 0) {
             FollowUp sparrowsNestFollowUp = new FollowUp();
             sparrowsNestFollowUp.setName("The Sparrow's Nest Follow-Up");
@@ -116,5 +114,4 @@ public class DatabaseSeeder implements CommandLineRunner {
             followUpRepository.save(westmorelandFollowUp);
         }
     }
-
 }
