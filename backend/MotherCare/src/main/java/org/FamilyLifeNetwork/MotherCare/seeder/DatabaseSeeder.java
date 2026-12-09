@@ -129,11 +129,13 @@ public class DatabaseSeeder implements CommandLineRunner {
             Form form = new Form();
             form.setName("Sample Form");
             form.setDescription("A sample form for testing purposes.");
+            form.setFormContent("{\"question1\": \"answer1\", \"question2\": \"answer2\"}");
             formRepository.save(form);
 
             Form form2 = new Form();
             form2.setName("Another Sample Form");
             form2.setDescription("Another sample form for testing purposes.");
+            form2.setFormContent("{\"question1\": \"answer1\", \"question2\": \"answer2\"}");
             formRepository.save(form2);
             
         }
