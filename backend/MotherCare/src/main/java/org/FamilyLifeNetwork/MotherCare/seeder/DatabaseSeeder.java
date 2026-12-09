@@ -21,21 +21,21 @@ public class DatabaseSeeder implements CommandLineRunner {
     private final UserRepository userRepository;
     private final JdbcTemplate jdbc;
     private final FormRepository formRepository;
-    private final FormResponsesRepository formResponsesRepository;
+    private final FormResponseRepository formResponseRepository;
 
     public DatabaseSeeder(UserRepository userRepository, 
         ResourceRepository resourceRepository, 
         FollowUpRepository followUpRepository, 
         GoalRepository goalRepository, 
         FormRepository formRepository,
-        FormResponsesRepository formResponcesRepository,
+        FormResponseRepository formResponceRepository,
         JdbcTemplate jdbc) {
         this.userRepository = userRepository;
         this.resourceRepository = resourceRepository;
         this.followUpRepository = followUpRepository;
         this.goalRepository = goalRepository;
         this.formRepository = formRepository;
-        this.formResponsesRepository = formResponcesRepository;
+        this.formResponseRepository = formResponceRepository;
         this.jdbc = jdbc;
     }
 
@@ -137,18 +137,18 @@ public class DatabaseSeeder implements CommandLineRunner {
             formRepository.save(form2);
             
         }
-        if(formResponsesRepository.count() == 0) {
-            FormResponses formResponse = new FormResponses();
+        if(formResponseRepository.count() == 0) {
+            FormResponse formResponse = new FormResponse();
             formResponse.setName("Sample Form Response");
             formResponse.setFormContent("{\"question1\": \"answer1\", \"question2\": \"answer2\"}");
             formResponse.setParent((Parent) userRepository.findByOidcIssuerAndOidcSubject("https://fixtures.invalid/realms/mothercare", "seed-parent-1").orElseThrow(() -> new RuntimeException("Parent not found")));
-            formResponsesRepository.save(formResponse);
+            formResponseRepository.save(formResponse);
 
-            FormResponses formResponse2 = new FormResponses();
+            FormResponse formResponse2 = new FormResponse();
             formResponse2.setName("Another Sample Form Response");
             formResponse2.setFormContent("{\"question1\": \"answer1\", \"question2\": \"answer2\"}");
             formResponse2.setParent((Parent) userRepository.findByOidcIssuerAndOidcSubject("https://fixtures.invalid/realms/mothercare", "seed-parent-1").orElseThrow(() -> new RuntimeException("Parent not found")));
-            formResponsesRepository.save(formResponse2);
+            formResponseRepository.save(formResponse2);
         }
 
         

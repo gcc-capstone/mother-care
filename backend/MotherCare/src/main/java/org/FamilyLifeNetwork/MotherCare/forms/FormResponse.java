@@ -16,7 +16,7 @@ import org.FamilyLifeNetwork.MotherCare.parent.Parent;
 @Getter
 @NoArgsConstructor
 @Setter
-public class FormResponses {
+public class FormResponse {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
