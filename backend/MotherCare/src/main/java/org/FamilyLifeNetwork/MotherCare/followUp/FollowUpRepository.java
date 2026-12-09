@@ -8,6 +8,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Date;
+import java.util.UUID;
 
 @Repository 
 public interface FollowUpRepository extends JpaRepository<FollowUp, Long> {
@@ -15,16 +16,14 @@ public interface FollowUpRepository extends JpaRepository<FollowUp, Long> {
     @Transactional
     @Modifying
     @Query(value = """
-            INSERT INTO follow_ups (id, name, dueDate, wouldRecommend, parent, message, frequencyOfReminders, assigned_date, feedback)
-            VALUES (:id, :name, :dueDate, :wouldRecommend, :parent, :message, :frequencyOfReminders, :assignedDate, :feedback)
-            ON CONFLICT (id) DO NOTHING
+            INSERT INTO follow_ups (name, dueDate, wouldRecommend, parent_id, message, frequencyOfReminders, assigned_date, feedback)
+            VALUES (:name, :dueDate, :wouldRecommend, :parentId, :message, :frequencyOfReminders, :assignedDate, :feedback)
             """, nativeQuery = true)
     void createFollowUpIfMissing(
-            @Param("id") Long id,
             @Param("name") String name,
             @Param("dueDate") Date dueDate,
             @Param("wouldRecommend") boolean wouldRecommend,
-            @Param("parentID") String parent,
+            @Param("parentId") UUID parentId,
             @Param("message") String message,
             @Param("frequencyOfReminders") String frequencyOfReminders,
             @Param("assignedDate") Date assignedDate,

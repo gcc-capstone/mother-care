@@ -67,28 +67,7 @@ public class DatabaseSeeder implements CommandLineRunner {
         resourceRepository.save(westmorlandIntermediateUnit7);
         }
         
-        // Add follow-ups 
-        if (followUpRepository.count() == 0) {
-            FollowUp sparrowsNestFollowUp = new FollowUp();
-            sparrowsNestFollowUp.setName("The Sparrow's Nest Follow-Up");
-            sparrowsNestFollowUp.setDueDate(java.sql.Date.valueOf("2027-01-01"));
-            sparrowsNestFollowUp.setWouldRecommend(true);
-            sparrowsNestFollowUp.setParent((Parent) userRepository.findByOidcIssuerAndOidcSubject("https://fixtures.invalid/realms/mothercare", "seed-parent-1").orElseThrow(() -> new RuntimeException("Parent not found")));
-            sparrowsNestFollowUp.setAssignedDate(java.sql.Date.valueOf("2026-12-01"));
-            sparrowsNestFollowUp.setFrequencyOfReminders("Weekly");
-            sparrowsNestFollowUp.setMessage("How was your experience with The Sparrow's Nest? Please provide feedback.");
-            followUpRepository.save(sparrowsNestFollowUp);
-
-            FollowUp westmorelandFollowUp = new FollowUp();
-            westmorelandFollowUp.setName("Westmoreland Intermediate Unit 7 Follow-Up");
-            westmorelandFollowUp.setDueDate(java.sql.Date.valueOf("2027-01-01"));
-            westmorelandFollowUp.setWouldRecommend(true);
-            westmorelandFollowUp.setParent((Parent) userRepository.findByOidcIssuerAndOidcSubject("https://fixtures.invalid/realms/mothercare", "seed-parent-1").orElseThrow(() -> new RuntimeException("Parent not found")));
-            westmorelandFollowUp.setAssignedDate(java.sql.Date.valueOf("2026-12-01"));
-            westmorelandFollowUp.setFrequencyOfReminders("Weekly");
-            westmorelandFollowUp.setMessage("How was your experience with Westmoreland Intermediate Unit 7? Please provide feedback.");
-            followUpRepository.save(westmorelandFollowUp);
-        }
+        
         // Add goals
         if (goalRepository.count() == 0) {
             Goal multivitaminGoal = new Goal();
@@ -112,6 +91,29 @@ public class DatabaseSeeder implements CommandLineRunner {
             visitSparrowsNestGoal.setCompleted(false);
             visitSparrowsNestGoal.setReminderFrequency("Weekly");
             goalRepository.save(visitSparrowsNestGoal);
+        }
+
+        // Add follow-ups 
+        if (followUpRepository.count() == 0) {
+            FollowUp sparrowsNestFollowUp = new FollowUp();
+            sparrowsNestFollowUp.setName("The Sparrow's Nest Follow-Up");
+            sparrowsNestFollowUp.setDueDate(java.sql.Date.valueOf("2027-01-01"));
+            sparrowsNestFollowUp.setWouldRecommend(true);
+            sparrowsNestFollowUp.setParent((Parent) userRepository.findByOidcIssuerAndOidcSubject("https://fixtures.invalid/realms/mothercare", "seed-parent-1").orElseThrow(() -> new RuntimeException("Parent not found")));
+            sparrowsNestFollowUp.setAssignedDate(java.sql.Date.valueOf("2026-12-01"));
+            sparrowsNestFollowUp.setFrequencyOfReminders("Weekly");
+            sparrowsNestFollowUp.setMessage("How was your experience with The Sparrow's Nest? Please provide feedback.");
+            followUpRepository.save(sparrowsNestFollowUp);
+
+            FollowUp westmorelandFollowUp = new FollowUp();
+            westmorelandFollowUp.setName("Westmoreland Intermediate Unit 7 Follow-Up");
+            westmorelandFollowUp.setDueDate(java.sql.Date.valueOf("2027-01-01"));
+            westmorelandFollowUp.setWouldRecommend(true);
+            westmorelandFollowUp.setParent((Parent) userRepository.findByOidcIssuerAndOidcSubject("https://fixtures.invalid/realms/mothercare", "seed-parent-1").orElseThrow(() -> new RuntimeException("Parent not found")));
+            westmorelandFollowUp.setAssignedDate(java.sql.Date.valueOf("2026-12-01"));
+            westmorelandFollowUp.setFrequencyOfReminders("Weekly");
+            westmorelandFollowUp.setMessage("How was your experience with Westmoreland Intermediate Unit 7? Please provide feedback.");
+            followUpRepository.save(westmorelandFollowUp);
         }
     }
 
