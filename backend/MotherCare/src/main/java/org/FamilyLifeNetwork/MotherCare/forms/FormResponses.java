@@ -12,11 +12,11 @@ import org.hibernate.type.SqlTypes;
 import org.FamilyLifeNetwork.MotherCare.parent.Parent;
 
 @Entity
-@Table(name = "form_responces")
+@Table(name = "form_responses")
 @Getter
 @NoArgsConstructor
 @Setter
-public class FormResponces {
+public class FormResponses {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
