@@ -42,6 +42,7 @@ public class DatabaseSeeder implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
         if(userRepository.count() == 0) {
+            // getting around the keycloak restrictions
             jdbc.update("""
                 INSERT INTO users (
                     id, oidc_issuer, oidc_subject, user_type,
