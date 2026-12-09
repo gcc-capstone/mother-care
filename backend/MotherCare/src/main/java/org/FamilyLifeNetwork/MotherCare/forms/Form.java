@@ -24,6 +24,9 @@ public class Form {
     @Column(name = "name", nullable = false, length = 512)
     private String name;
 
+    @Column(name = "description", nullable = false, length = 512)
+    private String description;
+
     @JdbcTypeCode(SqlTypes.JSON)   
     @Column(name = "form_content", nullable = false)
     private String formContent;

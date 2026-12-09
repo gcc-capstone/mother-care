@@ -8,6 +8,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 import org.FamilyLifeNetwork.MotherCare.resource.*;
 import org.FamilyLifeNetwork.MotherCare.user.*;
+import org.FamilyLifeNetwork.MotherCare.forms.*;
 import java.util.List;
 import java.util.UUID;
 
@@ -19,12 +20,22 @@ public class DatabaseSeeder implements CommandLineRunner {
     private final GoalRepository goalRepository;
     private final UserRepository userRepository;
     private final JdbcTemplate jdbc;
+    private final FormRepository formRepository;
+    private final FormResponsesRepository formResponsesRepository;
 
-    public DatabaseSeeder(UserRepository userRepository, ResourceRepository resourceRepository, FollowUpRepository followUpRepository, GoalRepository goalRepository, JdbcTemplate jdbc) {
+    public DatabaseSeeder(UserRepository userRepository, 
+        ResourceRepository resourceRepository, 
+        FollowUpRepository followUpRepository, 
+        GoalRepository goalRepository, 
+        FormRepository formRepository,
+        FormResponsesRepository formResponcesRepository,
+        JdbcTemplate jdbc) {
         this.userRepository = userRepository;
         this.resourceRepository = resourceRepository;
         this.followUpRepository = followUpRepository;
         this.goalRepository = goalRepository;
+        this.formRepository = formRepository;
+        this.formResponsesRepository = formResponcesRepository;
         this.jdbc = jdbc;
     }
 
@@ -112,6 +123,32 @@ public class DatabaseSeeder implements CommandLineRunner {
             westmorelandFollowUp.setFrequencyOfReminders("Weekly");
             westmorelandFollowUp.setMessage("How was your experience with Westmoreland Intermediate Unit 7? Please provide feedback.");
             followUpRepository.save(westmorelandFollowUp);
+        }
+
+        if (formRepository.count() == 0) {
+            Form form = new Form();
+            form.setName("Sample Form");
+            form.setDescription("A sample form for testing purposes.");
+            formRepository.save(form);
+
+            Form form2 = new Form();
+            form2.setName("Another Sample Form");
+            form2.setDescription("Another sample form for testing purposes.");
+            formRepository.save(form2);
+            
+        }
+        if(formResponsesRepository.count() == 0) {
+            FormResponses formResponse = new FormResponses();
+            formResponse.setName("Sample Form Response");
+            formResponse.setFormContent("{\"question1\": \"answer1\", \"question2\": \"answer2\"}");
+            formResponse.setParent((Parent) userRepository.findByOidcIssuerAndOidcSubject("https://fixtures.invalid/realms/mothercare", "seed-parent-1").orElseThrow(() -> new RuntimeException("Parent not found")));
+            formResponsesRepository.save(formResponse);
+
+            FormResponses formResponse2 = new FormResponses();
+            formResponse2.setName("Another Sample Form Response");
+            formResponse2.setFormContent("{\"question1\": \"answer1\", \"question2\": \"answer2\"}");
+            formResponse2.setParent((Parent) userRepository.findByOidcIssuerAndOidcSubject("https://fixtures.invalid/realms/mothercare", "seed-parent-1").orElseThrow(() -> new RuntimeException("Parent not found")));
+            formResponsesRepository.save(formResponse2);
         }
 
         
