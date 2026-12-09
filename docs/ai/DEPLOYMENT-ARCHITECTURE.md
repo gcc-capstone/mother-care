@@ -2,27 +2,23 @@
 
 The proposed layout serves the Mother PWA and Admin Web from Cloudflare and
 runs Spring Boot, Keycloak, and PostgreSQL on one Oracle Cloud Infrastructure
-(OCI) VM. The project domain is `mothercareapp.com`. Cloudflare hosting for the
-frontends is the team's tentative plan. The live deployment, subdomains,
-Cloudflare project types, and OCI allocation still need confirmation. Source
-references below reflect checkout `00f1960`.
+(OCI) VM. The project domain is `mothercareapp.com`. Both frontend builds
+are configured for Cloudflare Workers Static Assets. The live deployments,
+subdomains, and OCI allocation still need confirmation.
 
 ## Where each service runs
 
 | Component | Proposed hosting | Example public hostname |
 | --- | --- | --- |
-| Mother PWA | Cloudflare Pages or Workers Static Assets, serving the Vite build | `app.mothercareapp.com` |
-| Admin Web | Cloudflare Pages or Workers Static Assets, serving a separate Vite build | `admin.mothercareapp.com` |
+| Mother PWA | Cloudflare Workers Static Assets, serving the Vite build | `app.mothercareapp.com` |
+| Admin Web | Cloudflare Workers Static Assets, serving a separate Vite build | `admin.mothercareapp.com` |
 | Spring Boot API | One OCI Ampere A1 Flex VM, reached through a Cloudflare-proxied hostname | `api.mothercareapp.com` |
 | Keycloak | Same OCI VM, with its own Cloudflare-proxied hostname | `auth.mothercareapp.com` |
 | PostgreSQL | Same OCI VM, with separate application and Keycloak databases | Private access only |
 
-The subdomains above are examples. Each frontend needs
-SPA routing so refreshing a URL such as `/forms` loads the app. Two Pages
-projects are sufficient for static builds. Workers Static Assets also supports
-SPA hosting if the team uses Workers for deployment. [Cloudflare Pages SPA
-routing](https://developers.cloudflare.com/pages/configuration/serving-pages/#single-page-application-spa-rendering)
-· [Workers React and Vite](https://developers.cloudflare.com/workers/framework-guides/web-apps/react/)
+The subdomains above are examples. Both apps use the Workers SPA fallback so
+refreshing a URL such as `/forms` loads the corresponding app shell.
+[Workers SPA routing](https://developers.cloudflare.com/workers/static-assets/routing/single-page-application/)
 
 The sizing assumption is roughly 200 mothers per year, with possible repeat
 participants. Peak concurrent use matters more than annual enrollment. One VM
@@ -32,24 +28,22 @@ tenancy limits, home-region capacity, and ARM64 image support before relying on
 that shape. Add separate services or brokers when a concrete requirement calls
 for them. [OCI Always Free resources](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm#compute)
 
-## Cloudflare Pages build settings
+## Cloudflare Workers build settings
 
-Use two Pages projects connected to the same repository. Each app builds
+Use two Workers projects connected to the same repository. Each app builds
 from its own npm lockfile and Wrangler config.
 
-| App | Pages project name in Wrangler | Root directory | Build command | Output directory |
+| App | Worker name in Wrangler | Root directory | Build command | Deploy command |
 | --- | --- | --- | --- | --- |
-| [Mother PWA](../../frontend/mother-pwa/wrangler.jsonc) | `mothercare-mother-pwa` | `frontend/mother-pwa` | `npm run build` | `dist` |
-| [Admin Web](../../frontend/admin-web/wrangler.jsonc) | `mothercare-admin-web` | `frontend/admin-web` | `npm run build` | `dist` |
+| [Mother PWA](../../frontend/mother-pwa/wrangler.jsonc) | `mother-care-pwa` | `frontend/mother-pwa` | `npm run build` | `npx wrangler deploy` |
+| [Admin Web](../../frontend/admin-web/wrangler.jsonc) | `mothercare-admin-web` | `frontend/admin-web` | `npm run build` | `npx wrangler deploy` |
 
-If an existing Pages project uses a different name, reconcile its settings
-with the Wrangler file before deploying. Set `VITE_API_BASE_URL` in each
-Pages build environment to the public Spring API origin. Vite embeds that
-value in the generated JavaScript. To match local validation, set
-`NODE_VERSION` to `24.21.0`. [Pages monorepos](https://developers.cloudflare.com/pages/configuration/monorepos/) ·
-[Pages build settings](https://developers.cloudflare.com/pages/configuration/build-configuration/) ·
-[Pages build image](https://developers.cloudflare.com/pages/configuration/build-image/) ·
-[Wrangler configuration](https://developers.cloudflare.com/pages/functions/wrangler-configuration/)
+Both Wrangler configs use `./dist` for static assets. Match each Worker name
+to its project in Cloudflare before deploying. Set `VITE_API_BASE_URL` to
+`https://api.mothercareapp.com` in each project's build environment so Vite
+embeds that origin in the generated JavaScript. To match local validation,
+set `NODE_VERSION` to `24.21.0`.
+[Workers Builds settings](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)
 
 ## How requests and sign-in flow
 
