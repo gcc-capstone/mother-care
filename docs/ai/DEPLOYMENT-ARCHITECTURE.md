@@ -32,6 +32,25 @@ tenancy limits, home-region capacity, and ARM64 image support before relying on
 that shape. Add separate services or brokers when a concrete requirement calls
 for them. [OCI Always Free resources](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm#compute)
 
+## Cloudflare Pages build settings
+
+Use two Pages projects connected to the same repository. Each app builds
+from its own npm lockfile and Wrangler config.
+
+| App | Pages project name in Wrangler | Root directory | Build command | Output directory |
+| --- | --- | --- | --- | --- |
+| [Mother PWA](../../frontend/mother-pwa/wrangler.jsonc) | `mothercare-mother-pwa` | `frontend/mother-pwa` | `npm run build` | `dist` |
+| [Admin Web](../../frontend/admin-web/wrangler.jsonc) | `mothercare-admin-web` | `frontend/admin-web` | `npm run build` | `dist` |
+
+If an existing Pages project uses a different name, reconcile its settings
+with the Wrangler file before deploying. Set `VITE_API_BASE_URL` in each
+Pages build environment to the public Spring API origin. Vite embeds that
+value in the generated JavaScript. To match local validation, set
+`NODE_VERSION` to `24.21.0`. [Pages monorepos](https://developers.cloudflare.com/pages/configuration/monorepos/) ·
+[Pages build settings](https://developers.cloudflare.com/pages/configuration/build-configuration/) ·
+[Pages build image](https://developers.cloudflare.com/pages/configuration/build-image/) ·
+[Wrangler configuration](https://developers.cloudflare.com/pages/functions/wrangler-configuration/)
+
 ## How requests and sign-in flow
 
 1. Cloudflare serves the frontend. Both builds use `VITE_API_BASE_URL` to
