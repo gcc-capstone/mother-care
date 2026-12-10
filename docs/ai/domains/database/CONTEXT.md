@@ -7,17 +7,17 @@ Schema Change workflow.
 
 ## What was verified
 
-At PR #71 head `813ce06dff41fc78af39cfe186531d6575d32c48`:
+At PR #71 head `9fdf88148d360f30a889af66b005c27293fc672a`:
 
 - `backend/MotherCare/build.gradle` declares Spring Data JPA and a PostgreSQL
   runtime driver.
 - The backend has a `User` entity and `UserRepository`. The repository
   links a Keycloak issuer and subject to a local user UUID.
 - The checked-in runtime configuration sets
-  `spring.jpa.hibernate.ddl-auto=create`, with SQL initialization enabled.
-  When effective, Hibernate recreates the schema at startup and can drop
-  existing application data. Verify environment overrides and the effective
-  database target before starting the backend.
+  `spring.jpa.hibernate.ddl-auto=update`, with SQL initialization enabled.
+  When effective, Hibernate can alter the schema at startup. Verify
+  environment overrides and the effective database target before starting
+  the backend.
 - PR #71 adds `forms` and `form_responses` JPA entities and repositories.
   The entities use Hibernate JSON mapping for `form_content`; each response
   has non-null foreign keys to a form and parent. The PR adds sample form and

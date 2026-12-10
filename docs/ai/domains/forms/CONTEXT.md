@@ -8,7 +8,7 @@ context for persistence or schema changes.
 ## Current implementation
 
 The active frontend was reviewed at commit `00f1960`; the backend model below
-was reviewed at PR #71 head `813ce06dff41fc78af39cfe186531d6575d32c48`.
+was reviewed at PR #71 head `9fdf88148d360f30a889af66b005c27293fc672a`.
 
 | Concern | Source | What exists at the reviewed commit |
 | --- | --- | --- |

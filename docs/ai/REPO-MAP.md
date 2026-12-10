@@ -104,14 +104,13 @@ worked example, including checks that still need a different environment.
 ## Database behavior at startup and during tests
 
 - `src/main/resources/application.properties` sets
-  `spring.jpa.hibernate.ddl-auto=create` and runs SQL initialization at startup.
-  When this setting is effective, Hibernate recreates the schema, which can
-  drop existing application data. Verify environment overrides and database
-  target before starting the backend.
+  `spring.jpa.hibernate.ddl-auto=update` and runs SQL initialization at
+  startup. When effective, Hibernate can change the connected schema. Verify
+  environment overrides and database target before starting the backend.
 - `MotherCareApplicationTests.contextLoads` starts Spring with the `test`
   profile and mocks OAuth client registration. The verified run used
   in-memory H2 (`jdbc:h2:mem:mother_care`) and inherited
-  `spring.jpa.hibernate.ddl-auto=create`. Check for overrides before
+  `spring.jpa.hibernate.ddl-auto=update`. Check for overrides before
   repeating this run. The check does not exercise PostgreSQL, a real
   Keycloak login, or the local-user insert.
 - The Compose backend connects to the `db` service using

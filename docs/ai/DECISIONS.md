@@ -30,7 +30,7 @@ affects how the team does the work.
 - **Open question** — Whether the copied content is the canonical historical
   snapshot, or whether forms and assignments need immutable published versions.
 - **Source** — [PR #71](https://github.com/gcc-capstone/mother-care/pull/71),
-  head `813ce06dff41fc78af39cfe186531d6575d32c48`.
+  head `9fdf88148d360f30a889af66b005c27293fc672a`.
 - **Next step** — Confirm the version/history rule before recording this as a
   durable decision or expanding the schema.
 
