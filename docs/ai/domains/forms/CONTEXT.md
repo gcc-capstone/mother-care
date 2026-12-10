@@ -7,7 +7,8 @@ context for persistence or schema changes.
 
 ## Current implementation
 
-The active frontend was reviewed at commit `00f1960`.
+The active frontend was reviewed at commit `00f1960`; the backend model below
+was reviewed at PR #71 head `813ce06dff41fc78af39cfe186531d6575d32c48`.
 
 | Concern | Source | What exists at the reviewed commit |
 | --- | --- | --- |
@@ -18,8 +19,20 @@ The active frontend was reviewed at commit `00f1960`.
 | Frontend contracts | `src/types/index.ts` in each active app | Form, question, and assignment types. The Mother PWA also defines assigned forms and answers. |
 | Prototype reference | `ui-prototype/admin-web/` and `ui-prototype/mother-pwa/` | Demonstrates form building, assignment, submission, and response review. Use it to understand prior workflows and feedback. |
 
-The mock API comments describe possible endpoints. Verify the backend
-implementation before treating any of them as an API contract.
+PR #71 adds backend JPA entities and repositories for `Form` and
+`FormResponse`. A form stores a required name, description, and JSON
+`form_content`. A response stores a required name, JSON `form_content`, and
+submission date, with required foreign keys to both a form and a parent. The
+copied response content is not tied to an immutable form version, so version
+history semantics remain unresolved. The PR adds sample forms and responses
+to the startup seeder; the response seeder currently looks up forms using IDs
+1 and 2. No backend form endpoints or frontend integration are included in
+the PR, so the end-to-end form flow remains mock-backed.
+
+The mock API comments describe possible endpoints. The PR #71 backend
+repositories add persistence primitives, but no endpoints or API contract.
+Do not treat them as connected to the mocks or as a complete assignment and
+submission workflow.
 
 ## Product direction and open decisions
 
@@ -33,6 +46,9 @@ implementation before treating any of them as an API contract.
   version so the original questions and answers can be read after a later
   version is published. Confirm the design before treating it as a shipped
   guarantee.
+- Confirm whether copying form content into each response is sufficient for
+  history, or whether responses and assignments must reference immutable form
+  versions. PR #71 adds a required source-form foreign key but no version model.
 - Decide which submitted answers can propose profile changes and which
   require staff review. Treat submission and profile updates as separate
   actions until the team confirms the rules.
