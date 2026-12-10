@@ -41,7 +41,7 @@ public class DatabaseSeeder implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        if(userRepository.count() == 0) {
+        if(!userRepository.findByOidcIssuerAndOidcSubject("https://fixtures.invalid/realms/mothercare", "seed-parent-1").isPresent()) {
             // getting around the keycloak restrictions
             jdbc.update("""
                 INSERT INTO users (
