@@ -143,6 +143,7 @@ public class DatabaseSeeder implements CommandLineRunner {
         if(formResponseRepository.count() == 0) {
             FormResponse formResponse = new FormResponse();
             formResponse.setName("Sample Form Response");
+            formResponse.setForm(formRepository.findById(1L).orElseThrow(() -> new RuntimeException("Form not found")));
             formResponse.setFormContent("{\"question1\": \"answer1\", \"question2\": \"answer2\"}");
             formResponse.setParent((Parent) userRepository.findByOidcIssuerAndOidcSubject("https://fixtures.invalid/realms/mothercare", "seed-parent-1").orElseThrow(() -> new RuntimeException("Parent not found")));
             formResponse.setSubmittedDate(java.sql.Date.valueOf("2026-12-01"));
@@ -150,6 +151,7 @@ public class DatabaseSeeder implements CommandLineRunner {
 
             FormResponse formResponse2 = new FormResponse();
             formResponse2.setName("Another Sample Form Response");
+            formResponse2.setForm(formRepository.findById(2L).orElseThrow(() -> new RuntimeException("Form not found")));
             formResponse2.setFormContent("{\"question1\": \"answer1\", \"question2\": \"answer2\"}");
             formResponse2.setParent((Parent) userRepository.findByOidcIssuerAndOidcSubject("https://fixtures.invalid/realms/mothercare", "seed-parent-1").orElseThrow(() -> new RuntimeException("Parent not found")));
             formResponse2.setSubmittedDate(java.sql.Date.valueOf("2026-12-01"));

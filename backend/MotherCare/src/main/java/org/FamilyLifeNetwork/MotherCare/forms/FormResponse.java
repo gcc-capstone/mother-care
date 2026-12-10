@@ -29,8 +29,12 @@ public class FormResponse {
     @Column(name = "form_content", nullable = false)
     private String formContent;
 
+    @ManyToOne
+    @JoinColumn(name = "form_id", nullable = false)
+    private Form form;
+
     @ManyToOne 
-    @JoinColumn(name = "parent_id")
+    @JoinColumn(name = "parent_id", nullable = false)
     private Parent parent;
 
     @Column(name = "submitted_date", nullable = false)
