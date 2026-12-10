@@ -104,8 +104,9 @@ worked example, including checks that still need a different environment.
 ## Database behavior at startup and during tests
 
 - `src/main/resources/application.properties` sets
-  `spring.jpa.hibernate.ddl-auto=update`. When this setting is active,
-  Hibernate can update the connected schema at startup.
+  `spring.jpa.hibernate.ddl-auto=update` and runs SQL initialization at
+  startup. When effective, Hibernate can change the connected schema. Verify
+  environment overrides and database target before starting the backend.
 - `MotherCareApplicationTests.contextLoads` starts Spring with the `test`
   profile and mocks OAuth client registration. The verified run used
   in-memory H2 (`jdbc:h2:mem:mother_care`) and inherited

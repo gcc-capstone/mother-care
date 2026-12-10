@@ -7,15 +7,21 @@ Schema Change workflow.
 
 ## What was verified
 
-At commit `00f1960`:
+At PR #71 head `9fdf88148d360f30a889af66b005c27293fc672a`:
 
 - `backend/MotherCare/build.gradle` declares Spring Data JPA and a PostgreSQL
   runtime driver.
 - The backend has a `User` entity and `UserRepository`. The repository
   links a Keycloak issuer and subject to a local user UUID.
 - The checked-in runtime configuration sets
-  `spring.jpa.hibernate.ddl-auto=update`. When effective, Hibernate can
-  change the schema at startup.
+  `spring.jpa.hibernate.ddl-auto=update`, with SQL initialization enabled.
+  When effective, Hibernate can alter the schema at startup. Verify
+  environment overrides and the effective database target before starting
+  the backend.
+- PR #71 adds `forms` and `form_responses` JPA entities and repositories.
+  The entities use Hibernate JSON mapping for `form_content`; each response
+  has non-null foreign keys to a form and parent. The PR adds sample form and
+  response rows to the startup seeder. No migration or changelog is included.
 - `application-test.properties` configures in-memory H2. The checked-in
   context-loading test activates the `test` profile. Verify the effective
   settings before starting the app or running tests in another environment.
@@ -32,6 +38,12 @@ process before changing it.
 The November ER diagram and PostgreSQL model are design proposals. Their
 tables and constraints need confirmation against the active schema before
 they can be cited as implemented behavior.
+
+PR #71's entities describe the current proposed JPA model, but do not confirm
+the November model's assignment/version guarantees. `FormResponse` references
+both its form and parent, and also stores copied JSON content. The schema does
+not identify an immutable form version, so confirm which source is canonical
+for historical responses before relying on version history.
 
 ## Review a database change
 

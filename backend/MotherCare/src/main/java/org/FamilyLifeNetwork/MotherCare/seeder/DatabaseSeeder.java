@@ -8,6 +8,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 import org.FamilyLifeNetwork.MotherCare.resource.*;
 import org.FamilyLifeNetwork.MotherCare.user.*;
+import org.FamilyLifeNetwork.MotherCare.forms.*;
 import java.util.List;
 import java.util.UUID;
 
@@ -19,18 +20,29 @@ public class DatabaseSeeder implements CommandLineRunner {
     private final GoalRepository goalRepository;
     private final UserRepository userRepository;
     private final JdbcTemplate jdbc;
+    private final FormRepository formRepository;
+    private final FormResponseRepository formResponseRepository;
 
-    public DatabaseSeeder(UserRepository userRepository, ResourceRepository resourceRepository, FollowUpRepository followUpRepository, GoalRepository goalRepository, JdbcTemplate jdbc) {
+    public DatabaseSeeder(UserRepository userRepository, 
+        ResourceRepository resourceRepository, 
+        FollowUpRepository followUpRepository, 
+        GoalRepository goalRepository, 
+        FormRepository formRepository,
+        FormResponseRepository formResponceRepository,
+        JdbcTemplate jdbc) {
         this.userRepository = userRepository;
         this.resourceRepository = resourceRepository;
         this.followUpRepository = followUpRepository;
         this.goalRepository = goalRepository;
+        this.formRepository = formRepository;
+        this.formResponseRepository = formResponceRepository;
         this.jdbc = jdbc;
     }
 
     @Override
     public void run(String... args) throws Exception {
         if(userRepository.count() == 0) {
+            // getting around the keycloak restrictions
             jdbc.update("""
                 INSERT INTO users (
                     id, oidc_issuer, oidc_subject, user_type,
@@ -113,5 +125,39 @@ public class DatabaseSeeder implements CommandLineRunner {
             westmorelandFollowUp.setMessage("How was your experience with Westmoreland Intermediate Unit 7? Please provide feedback.");
             followUpRepository.save(westmorelandFollowUp);
         }
+
+        if (formRepository.count() == 0) {
+            Form form = new Form();
+            form.setName("Sample Form");
+            form.setDescription("A sample form for testing purposes.");
+            form.setFormContent("{\"question1\": \"answer1\", \"question2\": \"answer2\"}");
+            formRepository.save(form);
+
+            Form form2 = new Form();
+            form2.setName("Another Sample Form");
+            form2.setDescription("Another sample form for testing purposes.");
+            form2.setFormContent("{\"question1\": \"answer1\", \"question2\": \"answer2\"}");
+            formRepository.save(form2);
+            
+        }
+        if(formResponseRepository.count() == 0) {
+            FormResponse formResponse = new FormResponse();
+            formResponse.setName("Sample Form Response");
+            formResponse.setForm(formRepository.findById(1L).orElseThrow(() -> new RuntimeException("Form not found")));
+            formResponse.setFormContent("{\"question1\": \"answer1\", \"question2\": \"answer2\"}");
+            formResponse.setParent((Parent) userRepository.findByOidcIssuerAndOidcSubject("https://fixtures.invalid/realms/mothercare", "seed-parent-1").orElseThrow(() -> new RuntimeException("Parent not found")));
+            formResponse.setSubmittedDate(java.sql.Date.valueOf("2026-12-01"));
+            formResponseRepository.save(formResponse);
+
+            FormResponse formResponse2 = new FormResponse();
+            formResponse2.setName("Another Sample Form Response");
+            formResponse2.setForm(formRepository.findById(2L).orElseThrow(() -> new RuntimeException("Form not found")));
+            formResponse2.setFormContent("{\"question1\": \"answer1\", \"question2\": \"answer2\"}");
+            formResponse2.setParent((Parent) userRepository.findByOidcIssuerAndOidcSubject("https://fixtures.invalid/realms/mothercare", "seed-parent-1").orElseThrow(() -> new RuntimeException("Parent not found")));
+            formResponse2.setSubmittedDate(java.sql.Date.valueOf("2026-12-01"));
+            formResponseRepository.save(formResponse2);
+        }
+
+        
     }
 }

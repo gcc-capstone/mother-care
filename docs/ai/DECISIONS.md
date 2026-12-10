@@ -22,6 +22,18 @@ affects how the team does the work.
 - **Implication** — When the prototype and deployed frontend differ, check
   the feedback or decision behind the difference before treating it as a bug.
 
+## Pending confirmation — Form response source and history (PR #71)
+
+- **Status** — Proposed in an open PR; not yet a confirmed team decision.
+- **Proposed model** — Each form response has a required reference to its
+  source form and parent, and stores a copy of the form content.
+- **Open question** — Whether the copied content is the canonical historical
+  snapshot, or whether forms and assignments need immutable published versions.
+- **Source** — [PR #71](https://github.com/gcc-capstone/mother-care/pull/71),
+  head `9fdf88148d360f30a889af66b005c27293fc672a`.
+- **Next step** — Confirm the version/history rule before recording this as a
+  durable decision or expanding the schema.
+
 ## Template for new decisions
 
 ### Decision title
