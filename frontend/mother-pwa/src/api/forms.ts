@@ -13,6 +13,9 @@ const mockAssignedForms: AssignedForm[] = [
       questions: [
         { id: 'q1', label: 'How are you feeling this week?', type: 'longText', required: true },
         { id: 'q2', label: 'Do you have enough diapers?', type: 'yesNo', required: true },
+        { id: 'q3', label: 'How many children live with you?', type: 'shortText', required: false },
+        { id: 'q4', label: 'What time of day is best to reach you?', type: 'multipleChoice', required: false, options: ['Morning', 'Afternoon', 'Evening'],},
+
       ],
     },
   },

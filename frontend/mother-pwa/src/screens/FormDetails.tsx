@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { Page } from '../components/Page'
 import { getMyForm } from '../api/forms'
-import type { AssignedForm } from '../types'
+import type { AssignedForm, FormAnswers} from '../types'
 
 export default function FormDetails() {
   const { assignmentId = '' } = useParams() //gets the ID of the form from the URL
@@ -11,6 +11,15 @@ export default function FormDetails() {
   const [assigned, setAssigned] = useState<AssignedForm>()
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+
+  // answer saving state
+  const [answers, setAnswers] = useState<FormAnswers>({})
+  function updateAnswer(questionId: string, value: string) {
+    setAnswers({ ...answers, [questionId]: value })
+  }
+
+  // style for all the input fields
+  const inputClass = 'min-h-11 rounded-xl border border-[var(--border)] bg-white p-3'
 
   // load the assigned form
   useEffect(() => {
@@ -42,10 +51,31 @@ export default function FormDetails() {
       {/* Questions */}
       <ol className="flex flex-col gap-3">
         {form.questions.map((question) => (
-          <li key={question.id} className="rounded-2xl border border-[var(--border)] bg-white p-4">
-            <p className="font-medium text-[var(--ink)]">
+            <li key={question.id} className="flex flex-col gap-2 rounded-2xl border border-[var(--border)] bg-white p-4">
+            <p id={`${question.id}-label`} className="font-medium text-[var(--ink)]">
               {question.label} {question.required ? '(required)' : '(optional)'}
             </p>
+
+            {/* Short Answers*/}
+            {question.type === 'shortText' && (
+              <input
+                aria-labelledby={`${question.id}-label`}
+                value={answers[question.id] ?? ''}
+                onChange={(e) => updateAnswer(question.id, e.target.value)}
+                className={inputClass}
+              />
+            )}
+
+            {/* Long answers */}
+            {question.type === 'longText' && (
+              <textarea
+                aria-labelledby={`${question.id}-label`}
+                rows={4}
+                value={answers[question.id] ?? ''}
+                onChange={(e) => updateAnswer(question.id, e.target.value)}
+                className={inputClass}
+              />
+            )}
           </li>
         ))}
       </ol>
