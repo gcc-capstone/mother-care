@@ -6,6 +6,7 @@ import Forms from './screens/Forms'
 import Resources from './screens/Resources'
 import Goals from './screens/Goals'
 import RequireRole from './components/RequireRole'
+import FormDetails from './screens/FormDetails'
 
 const router = createBrowserRouter([
   {
@@ -18,6 +19,7 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <Home /> },
       { path: 'forms', element: <Forms /> },
+      { path: 'forms/:assignmentId', element: <FormDetails /> },
       { path: 'resources', element: <Resources /> },
       { path: 'goals', element: <Goals /> },
       {
