@@ -76,6 +76,48 @@ export default function FormDetails() {
                 className={inputClass}
               />
             )}
+
+            {/* Yes/No question*/}
+            {question.type === 'yesNo' && (
+              <div role="radiogroup" aria-labelledby={`${question.id}-label`} className="flex gap-6">
+                <label className="flex min-h-11 items-center gap-2">
+                  <input
+                    type="radio"
+                    name={question.id}
+                    checked={answers[question.id] === 'Yes'}
+                    onChange={() => updateAnswer(question.id, 'Yes')}
+                  />
+                  Yes
+                </label>
+                <label className="flex min-h-11 items-center gap-2">
+                  <input
+                    type="radio"
+                    name={question.id}
+                    checked={answers[question.id] === 'No'}
+                    onChange={() => updateAnswer(question.id, 'No')}
+                  />
+                  No
+                </label>
+              </div>
+            )}
+
+            {/* Multiple choice*/}
+            {question.type === 'multipleChoice' && (
+              <div role="radiogroup" aria-labelledby={`${question.id}-label`} className="flex flex-col">
+                {question.options?.map((option) => (
+                  <label key={option} className="flex min-h-11 items-center gap-2">
+                    <input
+                      type="radio"
+                      name={question.id}
+                      checked={answers[question.id] === option}
+                      onChange={() => updateAnswer(question.id, option)}
+                    />
+                    {option}
+                  </label>
+                ))}
+              </div>
+            )}
+
           </li>
         ))}
       </ol>
