@@ -9,6 +9,8 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
+import lombok.AccessLevel;
+import lombok.Getter;
 import org.FamilyLifeNetwork.MotherCare.parent.Parent;
 import org.FamilyLifeNetwork.MotherCare.user.User;
 
@@ -19,6 +21,7 @@ import java.time.Instant;
 public class ResourceAssignment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Getter(AccessLevel.PACKAGE)
     private Long id;
 
     @ManyToOne(optional = false)
@@ -27,6 +30,7 @@ public class ResourceAssignment {
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "resource_id", nullable = false)
+    @Getter(AccessLevel.PACKAGE)
     private Resource resource;
 
     // made explicit table rather than letting @ManyToMany handle all because of the following link data we want to store
@@ -35,6 +39,7 @@ public class ResourceAssignment {
     private User assignedBy;
 
     @Column(name = "assigned_at", nullable = false)
+    @Getter(AccessLevel.PACKAGE)
     private Instant assignedAt;
 
 
