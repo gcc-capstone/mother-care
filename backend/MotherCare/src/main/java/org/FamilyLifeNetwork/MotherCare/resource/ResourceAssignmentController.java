@@ -15,7 +15,7 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
 @RestController
-@RequestMapping("/mother-care/api/v1/me/resource-assignments")
+@RequestMapping("/mother-care/api/v1")
 class ResourceAssignmentController {
     private final ResourceAssignmentService service;
     private final UserRepository users;
@@ -25,12 +25,17 @@ class ResourceAssignmentController {
         this.users = users;
     }
 
-    @GetMapping
+    @GetMapping("/me/resource-assignments")
     ResponseEntity<List<ResourceAssignmentResponse>> mine(@AuthenticationPrincipal OidcUser oidc) {
         var parent = users.findByOidcIssuerAndOidcSubject(
                         oidc.getIdToken().getIssuer().toExternalForm(), oidc.getSubject())
                 .filter(Parent.class::isInstance)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.FORBIDDEN));
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(service.findForParent(parent.getId()));
+    }
+
+    @GetMapping("/resource-assignment-options")
+    ResponseEntity<ResourceAssignmentService.AssignmentOptions> options() {
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(service.options());
     }
 }

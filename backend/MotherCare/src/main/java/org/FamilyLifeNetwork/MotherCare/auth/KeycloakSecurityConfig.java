@@ -116,6 +116,8 @@ class KeycloakSecurityConfig {
                         .requestMatchers(HttpMethod.GET, ADMIN_LOGIN).hasRole("Admin")
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").hasRole("Admin")
                         .requestMatchers("/mother-care/api/v1/me/resource-assignments").hasRole("Mother")
+                        .requestMatchers("/mother-care/api/v1/resource-assignment-options",
+                                "/mother-care/api/v1/mothers/{motherId}/resource-assignments").hasRole("Admin")
                         .anyRequest().hasAnyRole("Mother", "Admin"))
                 .oauth2Login(login -> login
                         .authorizedClientRepository(authorizedClients)
