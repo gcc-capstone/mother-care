@@ -24,7 +24,13 @@ export function getForm(id: string): Promise<Form | undefined> {
 }
 
 export function saveForm(form: Form): Promise<Form> {
-  // TODO(backend): new form → POST /forms, existing form → PUT /forms/:id
+  // Mock only
+  const index = mockForms.findIndex((f) => f.id === form.id)
+  if (index === -1) {
+    mockForms.push(form)
+  } else {
+    mockForms[index] = form
+  }
   return mockResponse(form)
 }
 

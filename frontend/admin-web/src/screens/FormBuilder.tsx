@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useEffect, useState, type SubmitEvent } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Page } from '../components/Page'
-import { getForm } from '../api/forms'
-import type { FormQuestion, QuestionType } from '../types'
+import { getForm, saveForm } from '../api/forms'
+import type { Form, FormQuestion, QuestionType } from '../types'
+
 
 
 //style for all the input fields
@@ -19,6 +20,9 @@ export default function FormBuilder() {
   const [questions, setQuestions] = useState<FormQuestion[]>([])
   const [loading, setLoading] = useState(!isNew)
   const [error, setError] = useState('')
+  const [saving, setSaving] = useState(false)
+  const [saveError, setSaveError] = useState('')
+  const navigate = useNavigate()
 
   // when editing, load the existing form and fill in the boxes
   useEffect(() => {
@@ -54,6 +58,58 @@ export default function FormBuilder() {
     setQuestions(questions.filter((q) => q.id !== id))
   }
 
+
+    // Tidy one question before saving: trim its text, keep options only for multiple choice
+  function cleanQuestion(question: FormQuestion): FormQuestion {
+    const cleaned = { ...question, label: question.label.trim() }
+    if (question.type === 'multipleChoice') {
+      cleaned.options = (question.options ?? []).map((option) => option.trim()).filter((option) => option !== '')
+    } else {
+      delete cleaned.options
+    }
+    return cleaned
+  }
+
+  // Runs when the admin presses Save
+  function handleSave(e: SubmitEvent) {
+    e.preventDefault() // stop the browser from reloading the page
+    const cleanedQuestions = questions.map(cleanQuestion)
+
+    // Check the form is complete before saving
+    if (title.trim() === '') {
+      setSaveError('Give this form a title.')
+      return
+    }
+    if (cleanedQuestions.length === 0) {
+      setSaveError('Add at least one question.')
+      return
+    }
+    for (const question of cleanedQuestions) {
+      if (question.label === '') {
+        setSaveError('Every question needs question text.')
+        return
+      }
+      if (question.type === 'multipleChoice' && (question.options ?? []).length < 2) {
+        setSaveError('Multiple choice questions need at least two options.')
+        return
+      }
+    }
+
+    // Put the form together and save it
+    const form: Form = {
+      id: isNew ? crypto.randomUUID() : formId,
+      title: title.trim(),
+      description: description.trim(),
+      questions: cleanedQuestions,
+    }
+    setSaveError('')
+    setSaving(true)
+    saveForm(form)
+      .then(() => navigate('/forms'))
+      .catch(() => setSaveError('Could not save this form. Please try again.'))
+      .finally(() => setSaving(false))
+  }
+
   const backLink = (
     <Link to="/forms" className="font-semibold text-accent underline">
       ← Back to forms
@@ -70,6 +126,7 @@ export default function FormBuilder() {
   return (
     <Page title={isNew ? 'New form' : 'Edit form'}>
       {backLink}
+      <form onSubmit={handleSave} className="space-y-5">
 
       {/* Title */}
       <label className="block space-y-1">
@@ -138,6 +195,16 @@ export default function FormBuilder() {
       <button type="button" onClick={addQuestion} className="rounded-lg border border-line bg-white px-4 py-2 text-sm font-semibold text-accent hover:bg-sage">
         Add question +
       </button>
+        {saveError && <p role="alert" className="text-red-700">{saveError}</p>}
+
+        <button
+          type="submit"
+          disabled={saving}
+          className="block rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-accent disabled:opacity-60"
+        >
+          {saving ? 'Saving…' : 'Save form'}
+        </button>
+      </form>
     </Page>
   )
 }
