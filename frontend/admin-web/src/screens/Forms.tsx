@@ -48,6 +48,9 @@ export default function Forms() {
             <Link to={`/forms/${form.id}`} className="mt-3 inline-block font-semibold text-accent underline">
               Edit
             </Link>
+            <Link to={`/forms/${form.id}/assign`} className="ml-4 mt-3 inline-block font-semibold text-accent underline">
+              Assign
+            </Link>
           </li>
         ))}
       </ul>

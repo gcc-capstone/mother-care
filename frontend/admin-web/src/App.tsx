@@ -8,6 +8,7 @@ import Resources from './screens/Resources'
 import Goals from './screens/Goals'
 import RequireRole from './components/RequireRole'
 import FormBuilder from './screens/FormBuilder'
+import AssignForm from './screens/AssignForm'
 
 /**
  * To add a new page:
@@ -36,6 +37,7 @@ const router = createBrowserRouter([
       { path: 'resources', element: <Resources /> },
       { path: 'goals', element: <Goals /> },
       { path: 'forms/:formId', element: <FormBuilder /> },
+      { path: 'forms/:formId/assign', element: <AssignForm /> },
 
       // Any URL not matched above
       {
