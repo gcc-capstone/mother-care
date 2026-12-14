@@ -115,6 +115,14 @@ export default function FormBuilder() {
             </select>
           </label>
 
+          {/* Options, only for multiple choice */}
+          {question.type === 'multipleChoice' && (
+            <label className="block space-y-1">
+              <span>Options (one per line)</span>
+              <textarea className={inputClass} rows={3} value={(question.options ?? []).join('\n')} onChange={(e) => updateQuestion(question.id, { options: e.target.value.split('\n') })}/>
+            </label>
+          )}
+
           {/* Required checkbox */}
           <label className="flex items-center gap-2">
             <input type="checkbox" checked={question.required} onChange={(e) => updateQuestion(question.id, { required: e.target.checked })}/>
