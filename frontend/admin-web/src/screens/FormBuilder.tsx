@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Page } from '../components/Page'
 import { getForm } from '../api/forms'
-import type { FormQuestion } from '../types'
+import type { FormQuestion, QuestionType } from '../types'
+
 
 //style for all the input fields
 const inputClass = 'w-full rounded-lg border border-line bg-white px-3 py-2'
@@ -35,6 +36,23 @@ export default function FormBuilder() {
       .catch(() => setError('Could not load this form.'))
       .finally(() => setLoading(false))
   }, [formId, isNew])
+
+
+  // Add a new blank question to the end of the list
+  function addQuestion() {
+    const newQuestion: FormQuestion = { id: crypto.randomUUID(), label: '', type: 'shortText', required: false }
+    setQuestions([...questions, newQuestion])
+  }
+
+  // Change one part of one question (its text, type, or required)
+  function updateQuestion(id: string, changes: Partial<FormQuestion>) {
+    setQuestions(questions.map((q) => (q.id === id ? { ...q, ...changes } : q)))
+  }
+
+  // Take one question out of the list
+  function removeQuestion(id: string) {
+    setQuestions(questions.filter((q) => q.id !== id))
+  }
 
   const backLink = (
     <Link to="/forms" className="font-semibold text-accent underline">
@@ -75,7 +93,43 @@ export default function FormBuilder() {
         />
       </label>
 
-      <p className="text-muted">{questions.length} questions so far.</p>
+      {/* One box per question */}
+      {questions.map((question, index) => (
+        <fieldset key={question.id} className="space-y-3 rounded-lg border border-line bg-white p-4">
+          <legend className="px-2 font-semibold">Question {index + 1}</legend>
+
+          {/* Question text */}
+          <label className="block space-y-1">
+            <span>Question text</span>
+            <input className={inputClass} value={question.label} onChange={(e) => updateQuestion(question.id, { label: e.target.value })}/>
+          </label>
+
+          {/* Answer type */}
+          <label className="block space-y-1">
+            <span>Answer type</span>
+            <select className={inputClass} value={question.type} onChange={(e) => updateQuestion(question.id, { type: e.target.value as QuestionType })}>
+              <option value="shortText">Short answer</option>
+              <option value="longText">Long answer</option>
+              <option value="yesNo">Yes / No</option>
+              <option value="multipleChoice">Multiple choice</option>
+            </select>
+          </label>
+
+          {/* Required checkbox */}
+          <label className="flex items-center gap-2">
+            <input type="checkbox" checked={question.required} onChange={(e) => updateQuestion(question.id, { required: e.target.checked })}/>
+            <span>Required</span>
+          </label>
+
+          <button type="button" onClick={() => removeQuestion(question.id)} className="rounded-lg border border-line bg-white px-4 py-2 text-sm font-semibold text-accent hover:bg-sage">
+            Remove question
+          </button>
+        </fieldset>
+      ))}
+
+      <button type="button" onClick={addQuestion} className="rounded-lg border border-line bg-white px-4 py-2 text-sm font-semibold text-accent hover:bg-sage">
+        Add question +
+      </button>
     </Page>
   )
 }
