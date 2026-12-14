@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Page } from '../components/Page'
 import { getForms } from '../api/forms'
 import type { Form } from '../types'
+import { Link } from 'react-router-dom'
 
 export default function Forms() {
   //the forms, loading state, and error state
@@ -18,7 +19,14 @@ export default function Forms() {
   }, [])
 
   return (
-    <Page title="Forms">
+    <Page
+      title="Forms"
+      action={
+        <Link to="/forms/new" className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-accent">
+          New form +
+        </Link>
+      }
+    >
       {/* Error and loading states */}
       {error && <p className="text-red-700">{error}</p>}
       {loading && <p className="text-muted">Loading…</p>}
@@ -37,6 +45,9 @@ export default function Forms() {
             <p className="mt-2 text-sm text-muted">
               {form.questions.length} {form.questions.length === 1 ? 'question' : 'questions'}
             </p>
+            <Link to={`/forms/${form.id}`} className="mt-3 inline-block font-semibold text-accent underline">
+              Edit
+            </Link>
           </li>
         ))}
       </ul>
