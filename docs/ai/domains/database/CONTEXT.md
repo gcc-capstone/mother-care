@@ -1,59 +1,27 @@
 # MotherCare database and persistence
 
-Use this file for shared persistence, JPA entities, constraints, transactions,
-schema changes, and backfills. Use `REPO-MAP.md` for paths, commands, and
-environment details. Follow the root `AGENTS.md` approval rules and the
-Schema Change workflow.
+Use this file for shared persistence, JPA entities, constraints, transactions, schema changes, and backfills. Use `REPO-MAP.md` for paths, commands, and environment details. Follow the root `AGENTS.md` approval rules and the Schema Change workflow.
 
 ## What was verified
 
-At PR #71 head `9fdf88148d360f30a889af66b005c27293fc672a`:
+The form entities from [PR #71](https://github.com/gcc-capstone/mother-care/pull/71) were inspected at PR #75 head `d674611`.
 
-- `backend/MotherCare/build.gradle` declares Spring Data JPA and a PostgreSQL
-  runtime driver.
-- The backend has a `User` entity and `UserRepository`. The repository
-  links a Keycloak issuer and subject to a local user UUID.
-- The checked-in runtime configuration sets
-  `spring.jpa.hibernate.ddl-auto=update`, with SQL initialization enabled.
-  When effective, Hibernate can alter the schema at startup. Verify
-  environment overrides and the effective database target before starting
-  the backend.
-- PR #71 adds `forms` and `form_responses` JPA entities and repositories.
-  The entities use Hibernate JSON mapping for `form_content`; each response
-  has non-null foreign keys to a form and parent. The PR adds sample form and
-  response rows to the startup seeder. No migration or changelog is included.
-- `application-test.properties` configures in-memory H2. The checked-in
-  context-loading test activates the `test` profile. Verify the effective
-  settings before starting the app or running tests in another environment.
-- `docker-compose.yml` defines separate PostgreSQL services for MotherCare
-  and Keycloak. Keep the application and identity database targets distinct
-  when reviewing a command, migration, backup, or restore.
+- `backend/MotherCare/build.gradle` declares Spring Data JPA and a PostgreSQL runtime driver.
+- The `User` entity and `UserRepository` link a Keycloak issuer and subject to a local user UUID.
+- Checked-in runtime configuration sets `spring.jpa.hibernate.ddl-auto=update` and enables SQL initialization. Hibernate can alter the connected schema. Verify the effective settings and database target before starting the backend.
+- PR #71 adds JPA entities and repositories for `forms` and `form_responses`. The entities use Hibernate JSON mapping for `form_content`; each response has non-null foreign keys to a form and parent and a submission date. PR #71 did not add a migration or changelog.
+- `application-test.properties` configures in-memory H2. The checked-in context-loading test activates the `test` profile. Verify effective settings before running it in a different environment.
+- `docker-compose.yml` defines separate PostgreSQL services for MotherCare and Keycloak. Keep the database targets distinct when reviewing a migration, backup, restore, or command.
 
 ## Schema sources and proposals
 
-Start with the checked-in entities, repositories, configuration, and any
-migration files the checkout has. Establish the actual schema-management
-process before changing it.
+Start with the checked-in entities, repositories, configuration, and any migration files. Establish the actual schema-management process before changing it. The November ER diagram and PostgreSQL model are proposals, not proof of the deployed schema.
 
-The November ER diagram and PostgreSQL model are design proposals. Their
-tables and constraints need confirmation against the active schema before
-they can be cited as implemented behavior.
-
-PR #71's entities describe the current proposed JPA model, but do not confirm
-the November model's assignment/version guarantees. `FormResponse` references
-both its form and parent, and also stores copied JSON content. The schema does
-not identify an immutable form version, so confirm which source is canonical
-for historical responses before relying on version history.
+The merged PR #71 models persist definitions and responses but do not implement the November proposal’s assignment or version guarantees. PR #75 adds no database write path: the portals use independent fixtures. When wiring submission, use the [response history decision](../../DECISIONS.md#store-the-submitted-question-and-answer-snapshot) and verify JSON persistence and record ownership against isolated PostgreSQL.
 
 ## Review a database change
 
-1. Identify the records, ownership relationships, callers, and existing
-   data affected by the change.
-2. Explain what happens when a write fails halfway or is retried. Identify
-   which rules belong in the database and which belong in the application.
-3. Check the behavior with synthetic data and a verified isolated target.
-   For PostgreSQL-specific SQL, use a PostgreSQL validation path. The H2
-   context-loading test covers a different check.
-4. Ask before editing canonical schema sources or migrations. Ask separately
-   before applying changes. Include the exact command, target database,
-   validation plan, and recovery plan.
+1. Identify the records, ownership relationships, callers, and existing data affected by the change.
+2. Explain what happens when a write fails halfway or is retried. Distinguish database constraints from application behavior.
+3. Check behavior using synthetic data and a verified isolated target. PostgreSQL-specific SQL needs PostgreSQL validation; the H2 context test covers something different.
+4. Ask before editing canonical schema sources or migrations. Ask separately before applying changes. Include the exact command, target database, validation plan, and recovery plan.
