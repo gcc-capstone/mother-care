@@ -1,37 +1,21 @@
 import type { Form, FormAssignment } from '../types'
-import { mockResponse } from './http'
-
-const mockForms: Form[] = [
-  {
-    id: 'f1',
-    title: 'Intake check-in',
-    description: 'A few questions to see how you are doing.',
-    questions: [
-      { id: 'q1', label: 'How are you feeling this week?', type: 'longText', required: true },
-      { id: 'q2', label: 'Do you have enough diapers?', type: 'yesNo', required: true },
-    ],
-  },
-]
+import { getJson, mockResponse, sendJson } from './http'
 
 export function getForms(): Promise<Form[]> {
-  // TODO(backend): return getJson<Form[]>('/forms')
-  return mockResponse(mockForms)
+  return getJson<Form[]>('/forms')
 }
 
 export function getForm(id: string): Promise<Form | undefined> {
-  // TODO(backend): return getJson<Form>(`/forms/${id}`)
-  return mockResponse(mockForms.find((f) => f.id === id))
+  return getJson<Form>(`/forms/${id}`)
 }
 
+// A new form has no id yet, so it's created (POST). Otherwise it's updated (PUT).
 export function saveForm(form: Form): Promise<Form> {
-  // Mock only
-  const index = mockForms.findIndex((f) => f.id === form.id)
-  if (index === -1) {
-    mockForms.push(form)
-  } else {
-    mockForms[index] = form
+  const body = { title: form.title, description: form.description, questions: form.questions }
+  if (form.id === '') {
+    return sendJson<Form>('/forms', 'POST', body)
   }
-  return mockResponse(form)
+  return sendJson<Form>(`/forms/${form.id}`, 'PUT', body)
 }
 
 export function assignForm(formId: string, motherId: string, dueDate: string): Promise<FormAssignment> {

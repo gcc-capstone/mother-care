@@ -97,7 +97,7 @@ export default function FormBuilder() {
 
     // Put the form together and save it
     const form: Form = {
-      id: isNew ? crypto.randomUUID() : formId,
+      id: isNew ? '' : formId,
       title: title.trim(),
       description: description.trim(),
       questions: cleanedQuestions,
