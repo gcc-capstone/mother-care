@@ -124,6 +124,7 @@ class KeycloakSecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/mother-care/api/v1/resources").hasRole("Admin")
                         .requestMatchers(HttpMethod.PUT, "/mother-care/api/v1/resources/*").hasRole("Admin")
                         .requestMatchers("/mother-care/api/v1/goals", "/mother-care/api/v1/goals/**").hasRole("Admin")
+                        .requestMatchers("/mother-care/api/v1/forms", "/mother-care/api/v1/forms/**").hasRole("Admin")
                         .anyRequest().hasAnyRole("Mother", "Admin"))
                 .oauth2Login(login -> login
                         .authorizedClientRepository(authorizedClients)
