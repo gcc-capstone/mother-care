@@ -1,12 +1,7 @@
 import type { Mother } from '../types'
-import { mockResponse } from './http'
+import { getJson } from './http'
 
-// Made-up mothers for testing (not real people)
-const mockMothers: Mother[] = [
-  { id: 'm1', name: 'Jan Smith' },
-  { id: 'm2', name: 'Amy Adams' },
-]
-
+// The mothers an admin can assign forms to (only their id and name)
 export function getMothers(): Promise<Mother[]> {
-  return mockResponse(mockMothers)
+  return getJson<Mother[]>('/forms/mother-options')
 }

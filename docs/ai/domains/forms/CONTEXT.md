@@ -30,6 +30,10 @@ The merged [PR #71](https://github.com/gcc-capstone/mother-care/pull/71) adds JP
 - The November database proposal pins assignments to published versions. This is not a shipped guarantee. Use the [response history decision](../../DECISIONS.md#store-the-submitted-question-and-answer-snapshot) for submitted answers; pending assignment versioning is separate.
 - Decide which submitted answers can propose profile changes and which require staff review. Treat submission and profile updates as separate actions until confirmed.
 
+## Assignment and submission in PR #79
+
+[PR #79](https://github.com/gcc-capstone/mother-care/pull/79) connects Admin Web assignment and Mother PWA list, detail, and submission to Spring. Admin chooses a parent and due date; the service records staff attribution. Mother requests resolve the signed-in parent and query by that parent, not a client-supplied recipient. Submission stores the questions and answers together and completes the assignment. Pending assignments still read the live template; assigning a form does not freeze its questions. See [PR #79 results](../../results/pr-79.md).
+
 ## Review a change
 
 1. Trace a synthetic form from staff creation or assignment to the Mother PWA, submission, persistence, and staff review. Document where mocks end.

@@ -59,7 +59,7 @@ public class FormService {
     }
 
     // Turn a database row into what the frontend expects
-    private FormTemplateResponse toResponse(Form form) {
+    FormTemplateResponse toResponse(Form form) {
         FormContent content = jsonMapper.readValue(form.getFormContent(), FormContent.class);
         List<FormQuestion> questions = content.questions() == null ? List.of() : content.questions();
         return new FormTemplateResponse(form.getId().toString(), form.getName(), form.getDescription(), questions);

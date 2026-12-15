@@ -113,10 +113,12 @@ class KeycloakSecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/autoauth/csrf").permitAll()
                         .requestMatchers(KEYCLOAK_LOGIN, "/login/oauth2/code/keycloak").permitAll()
                         .requestMatchers(HttpMethod.GET, MOTHER_LOGIN).hasRole("Mother")
+
                         .requestMatchers(HttpMethod.GET, ADMIN_LOGIN).hasRole("Admin")
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").hasRole("Admin")
                         .requestMatchers("/mother-care/api/v1/me/resource-assignments",
                                 "/mother-care/api/v1/me/goals").hasRole("Mother")
+                        .requestMatchers("/mother-care/api/v1/me/forms", "/mother-care/api/v1/me/forms/**").hasRole("Mother")
                         .requestMatchers("/mother-care/api/v1/resource-assignment-options",
                                 "/mother-care/api/v1/mothers/{motherId}/resource-assignments").hasRole("Admin")
                         .requestMatchers("/mother-care/api/v1/goal-assignment-options",
