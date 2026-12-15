@@ -83,6 +83,69 @@ class FormEndpointTests {
         verifyNoInteractions(repository);
     }
 
+        @Test
+    void placeholderFormContentShowsNoQuestions() throws Exception {
+        Form form = fixture();
+        form.setFormContent("{\"question1\": \"answer1\"}");
+        when(repository.findById(42L)).thenReturn(Optional.of(form));
+
+        mvc.perform(get(PATH + "/42").session(sessionFor("Admin")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.questions").isEmpty());
+    }
+
+    @Test
+    void adminCanCreateForm() throws Exception {
+        when(repository.save(any(Form.class))).thenAnswer(invocation -> {
+            Form form = invocation.getArgument(0);
+            form.setId(42L);
+            return form;
+        });
+
+        mvc.perform(writeRequest(post(PATH), "Admin", true).content(BODY))
+                .andExpect(status().isCreated())
+                .andExpect(header().string("Location", "http://localhost" + PATH + "/42"))
+                .andExpect(jsonPath("$.id").value("42"))
+                .andExpect(jsonPath("$.questions[1].type").value("multipleChoice"));
+    }
+
+    @Test
+    void adminCanUpdateForm() throws Exception {
+        when(repository.findById(42L)).thenReturn(Optional.of(fixture()));
+        when(repository.save(any(Form.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        mvc.perform(writeRequest(put(PATH + "/42"), "Admin", true)
+                        .content(BODY.replace("Synthetic check-in", "Updated check-in")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value("42"))
+                .andExpect(jsonPath("$.title").value("Updated check-in"));
+    }
+
+    @Test
+    void incompleteFormsReturnBadRequest() throws Exception {
+        for (String body : List.of(
+                BODY.replace("Synthetic check-in", " "),          // blank title
+                BODY.replace("How are you?", ""),                 // blank question text
+                BODY.replace("longText", "essay"),                // unknown question type
+                BODY.replace("\"Morning\",", ""))) {              // only one option
+            mvc.perform(writeRequest(post(PATH), "Admin", true).content(body))
+                    .andExpect(status().isBadRequest());
+        }
+        verifyNoInteractions(repository);
+    }
+
+    @Test
+    void missingFormReturnsNotFound() throws Exception {
+        when(repository.findById(42L)).thenReturn(Optional.empty());
+
+        mvc.perform(get(PATH + "/42").session(sessionFor("Admin")))
+                .andExpect(status().isNotFound());
+        mvc.perform(writeRequest(put(PATH + "/42"), "Admin", true).content(BODY))
+                .andExpect(status().isNotFound());
+        verify(repository, never()).save(any(Form.class));
+    }
+
+
     // A made-up form row, as it would come out of the database
     private Form fixture() {
         Form form = new Form();
