@@ -119,6 +119,8 @@ class KeycloakSecurityConfig {
                                 "/mother-care/api/v1/me/goals").hasRole("Mother")
                         .requestMatchers("/mother-care/api/v1/resource-assignment-options",
                                 "/mother-care/api/v1/mothers/{motherId}/resource-assignments").hasRole("Admin")
+                        .requestMatchers("/mother-care/api/v1/goal-assignment-options",
+                                "/mother-care/api/v1/mothers/{motherId}/goals").hasRole("Admin")
                         .anyRequest().hasAnyRole("Mother", "Admin"))
                 .oauth2Login(login -> login
                         .authorizedClientRepository(authorizedClients)
