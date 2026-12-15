@@ -6,10 +6,9 @@ or act on a recommendation, referral, or feedback record.
 
 ## Current implementation
 
-At commit `00f1960`, both active apps have a Resources screen that renders a
-mock catalog. In each app, start at `src/screens/Resources.tsx` and
-`src/api/resources.ts`. The Admin Web API also has a mock `createResource`
-function. Verify backend support before treating the mock API paths as contracts.
+At [PR #76](https://github.com/gcc-capstone/mother-care/pull/76) head `5b69b50`, both portals still render a mock catalog. Start at `src/screens/Resources.tsx` and `src/api/resources.ts` in each app. Admin Web also has a mock `createResource`.
+
+The Spring slice adds list, detail, create, and full-replacement update at `/mother-care/api/v1/resources`, using the existing resource model and repository. Signed-in Mother and Admin roles can read the catalog; writes are Admin-only. Neither portal calls this API yet. Verify the intended visibility of response fields and PostgreSQL compatibility before wiring it into the portals. See the [PR #76 results](../../results/milestone-endpoints-carl.md).
 
 The prototype has richer recommendation, referral, feedback, and follow-up
 flows. Use `ui-prototype/admin-web/` and `ui-prototype/mother-pwa/` as design
