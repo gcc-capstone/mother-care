@@ -52,6 +52,7 @@ import tools.jackson.databind.json.JsonMapper;
 import org.FamilyLifeNetwork.MotherCare.forms.FormAssignmentController;
 import org.FamilyLifeNetwork.MotherCare.forms.FormAssignmentRepository;
 import org.FamilyLifeNetwork.MotherCare.forms.FormAssignmentService;
+import org.FamilyLifeNetwork.MotherCare.forms.FormResponseRepository;
 
 import java.util.List;
 
@@ -258,8 +259,10 @@ class ResourceEndpointTests {
         @Bean FormService formService(FormRepository forms) { return new FormService(forms, JsonMapper.builder().build()); }
         @Bean FormAssignmentRepository formAssignmentRepository() { return mock(FormAssignmentRepository.class); }
         @Bean ParentRepository parentRepository() { return mock(ParentRepository.class); }
-        @Bean FormAssignmentService formAssignmentService(FormAssignmentRepository assignments, FormRepository forms,
-        ParentRepository parents) { return new FormAssignmentService(assignments, forms, parents); }
+        @Bean FormResponseRepository formResponseRepository() { return mock(FormResponseRepository.class); }
+        @Bean FormAssignmentService formAssignmentService(FormAssignmentRepository assignments, FormRepository forms, ParentRepository parents, FormResponseRepository responses, FormService formService) {
+            return new FormAssignmentService(assignments, forms, parents, responses, formService, JsonMapper.builder().build());
+        }
         @Bean UserRepository userRepository() { return mock(UserRepository.class); }
         // Keep default Spring CSRF behavior without loading AutoAuth or a database.
         @Bean AutoAuthCsrfCustomizer csrf() { return mock(AutoAuthCsrfCustomizer.class); }
