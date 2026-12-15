@@ -37,6 +37,10 @@ At [PR #77](https://github.com/gcc-capstone/mother-care/pull/77) head `e91e982`,
 
 Christian reported successful local assignment and reload tests with synthetic accounts. Read-only PostgreSQL checks during the session confirmed duplicate resource prevention, staff attribution, and goal ownership/copied text. These checks used a local sign-in workaround excluded from the PR. Fresh-environment provisioning and PR #76's raw Goal responses still need resolution. See the current [PR #77 review and results](../../results/pr-77.md).
 
+## Form assignment and response writes in PR #79
+
+[PR #79](https://github.com/gcc-capstone/mother-care/pull/79) adds the JPA mapping for form assignments with template, parent, assigning staff, due date, and status. Submission stores the question/answer JSON in the existing response table and updates assignment status transactionally. A response references the form and parent, not the assignment itself. The patch adds no standalone SQL migration or database guarantee of one response per assignment. See [PR #79 results](../../results/pr-79.md) for the isolated PostgreSQL checks still needed.
+
 ## Review a database change
 
 1. Identify the records, ownership relationships, callers, and existing data affected by the change.
