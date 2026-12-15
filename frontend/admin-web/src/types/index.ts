@@ -50,3 +50,8 @@ export interface CurrentUser {
   username: string
   roles: Role[]
 }
+
+export interface Mother {
+  id: string
+  name: string
+}

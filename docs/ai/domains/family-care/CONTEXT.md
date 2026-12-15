@@ -19,6 +19,10 @@ At commit `00f1960`, the active screens above contain placeholders or welcome
 text. Verify the current backend and data contract before describing a
 profile, goal, or care workflow as implemented.
 
+## Goals backend slice
+
+[PR #76](https://github.com/gcc-capstone/mother-care/pull/76) at `5b69b50` adds Admin-only goal list, detail, create, and full-replacement update under `/mother-care/api/v1/goals`. The existing Goal model has no parent relationship. The patch adds neither parent assignment nor mother-scoped read or completion. The active goal screens remain placeholders and the portal API modules still use fixtures. Do not treat the Admin backend slice as an end-to-end goal flow. See the [PR #76 results](../../results/milestone-endpoints-carl.md).
+
 ## Documented client direction
 
 - Counselors should be able to find and read records across mothers.
