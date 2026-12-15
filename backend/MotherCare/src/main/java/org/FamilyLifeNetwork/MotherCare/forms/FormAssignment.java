@@ -53,7 +53,7 @@ public class FormAssignment {
     protected FormAssignment() {
     }
 
-    FormAssignment(Form form, Parent parent, User assignedBy, LocalDate dueDate, Instant assignedAt) {
+    public FormAssignment(Form form, Parent parent, User assignedBy, LocalDate dueDate, Instant assignedAt) {
         this.form = form;
         this.parent = parent;
         this.assignedBy = assignedBy;
