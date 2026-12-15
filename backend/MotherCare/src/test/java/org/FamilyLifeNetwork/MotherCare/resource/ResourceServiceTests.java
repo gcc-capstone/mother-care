@@ -9,8 +9,11 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 class ResourceServiceTests {
@@ -49,5 +52,53 @@ class ResourceServiceTests {
                 () -> service.getResourceById(42L));
 
         assertEquals(HttpStatus.NOT_FOUND, error.getStatusCode());
+    }
+
+    @Test
+    void createsResourceWithBackendFieldsAndDatabaseGeneratedId() {
+        CreateResourceRequest request = new CreateResourceRequest("Synthetic resource",
+                List.of(category.CLOTHING), List.of(counties.WESTMORELAND), "123 Example Street",
+                "2025550101", "https://example.invalid", "Call first", List.of("Monday: 9-5"), "Demo");
+        when(repository.save(any(Resource.class))).thenAnswer(invocation -> {
+            Resource resource = invocation.getArgument(0);
+            assertNull(resource.getId());
+            resource.setId(42L);
+            return resource;
+        });
+
+        Resource result = service.createResource(request);
+
+        assertEquals(42L, result.getId());
+        assertEquals(request.name(), result.getName());
+        assertEquals(request.category(), result.getCategory());
+        assertEquals(request.countiesServed(), result.getCountiesServed());
+        assertEquals(request.address(), result.getAddress());
+        assertEquals(request.phoneNumber(), result.getPhoneNumber());
+        assertEquals(request.website(), result.getWebsite());
+        assertEquals(request.prerequisites(), result.getPrerequisites());
+        assertEquals(request.hours(), result.getHours());
+        assertEquals(request.notes(), result.getNotes());
+    }
+
+    @Test
+    void rejectsInvalidInputBeforeSaving() {
+        List<CreateResourceRequest> invalidRequests = List.of(
+                new CreateResourceRequest(" ", List.of(category.CLOTHING), List.of(counties.BEAVER),
+                        null, null, null, null, null, null),
+                new CreateResourceRequest("Demo", List.of(), List.of(counties.BEAVER),
+                        null, null, null, null, null, null),
+                new CreateResourceRequest("Demo", List.of(category.CLOTHING), null,
+                        null, null, null, null, null, null),
+                new CreateResourceRequest("Demo", List.of(category.CLOTHING), List.of(counties.BEAVER),
+                        null, "1".repeat(13), null, null, null, null),
+                new CreateResourceRequest("D".repeat(513), List.of(category.CLOTHING), List.of(counties.BEAVER),
+                        null, null, null, null, null, null));
+
+        for (CreateResourceRequest request : invalidRequests) {
+            ResponseStatusException error = assertThrows(ResponseStatusException.class,
+                    () -> service.createResource(request));
+            assertEquals(HttpStatus.BAD_REQUEST, error.getStatusCode());
+        }
+        verifyNoInteractions(repository);
     }
 }
