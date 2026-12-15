@@ -15,6 +15,10 @@ The Mother PWA mock accepts an answer map keyed by question ID. This is not a pu
 
 The merged [PR #71](https://github.com/gcc-capstone/mother-care/pull/71) adds JPA models and repositories for `Form` and `FormResponse`. Responses require a form, a parent, a submission date, and JSON `form_content`. These entities are not wired to the PR #75 screens. See [PR #75 results](../../results/pr-75.md) for validation and follow-up.
 
+## Cross-feature boundary at PR #77
+
+[PR #77](https://github.com/gcc-capstone/mother-care/pull/77) head `e91e982` includes PR #75 through its merge of main. Its live resource and goal assignment paths do not wire the Forms mocks to the database. Admin Forms still uses the independent mock mother picker in `frontend/admin-web/src/api/mothers.ts`. The new assignment pickers use real Parent UUIDs and can serve as a reference when Forms integration is separately approved. Form assignment/submission behavior was inspected statically during this review and was not rerun as a browser journey. See [PR #77 results](../../results/pr-77.md).
+
 ## Product direction and open decisions
 
 - Client feedback supports prefilled forms. Distinguish the suggested value from what the mother actually submits.

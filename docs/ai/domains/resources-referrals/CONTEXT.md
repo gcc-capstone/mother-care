@@ -10,6 +10,22 @@ At [PR #76](https://github.com/gcc-capstone/mother-care/pull/76) head `5b69b50`,
 
 The Spring slice adds list, detail, create, and full-replacement update at `/mother-care/api/v1/resources`, using the existing resource model and repository. Signed-in Mother and Admin roles can read the catalog; writes are Admin-only. Neither portal calls this API yet. Verify the intended visibility of response fields and PostgreSQL compatibility before wiring it into the portals. See the [PR #76 results](../../results/milestone-endpoints-carl.md).
 
+## Assignment flow in PR #77
+
+At [PR #77](https://github.com/gcc-capstone/mother-care/pull/77) head `e91e982`, Admin Web `src/screens/Resources.tsx` uses `src/api/resourceAssignments.ts` for a live parent/resource picker and assignment POST. Mother PWA uses the corresponding API module to display assigned resource names in its Resources screen. General catalog cards in both apps still come from `src/api/resources.ts` mocks.
+
+All API paths have prefix `/mother-care/api/v1`.
+
+| Route | Access and response |
+| --- | --- |
+| `GET /resource-assignment-options` | Admin receives valid parent and resource IDs/names. |
+| `POST /mothers/{motherId}/resource-assignments` | Admin supplies a resource ID. Saves or reuses the link and records the actor/time on first assignment. |
+| `GET /me/resource-assignments` | Mother with a Parent profile reads her own links. Response fields are assignment ID, resource ID, current resource name, and assignment time. |
+
+Both assignment responses use explicit DTOs and no-store caching. Parent identity for `/me` comes from the authenticated issuer/subject lookup. The link's unique pair and transactional parent lock protect repeated resource assignment. Resource name edits remain visible on existing assigned cards after reload.
+
+PR #76's catalog endpoints can coexist with this picker using the same Resource IDs. Wiring the general catalog screens still requires agreement on returned fields, including staff notes. Assignment-specific feedback and follow-up workflows remain outside this slice. See [PR #77 results](../../results/pr-77.md).
+
 The prototype has richer recommendation, referral, feedback, and follow-up
 flows. Use `ui-prototype/admin-web/` and `ui-prototype/mother-pwa/` as design
 references. Use `docs/meeting-notes.md` for client feedback.

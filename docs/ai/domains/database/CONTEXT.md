@@ -23,6 +23,20 @@ The merged PR #71 models persist definitions and responses but do not implement 
 
 [PR #76](https://github.com/gcc-capstone/mother-care/pull/76) at `5b69b50` uses existing Resource and Goal entities through standard JPA repository reads and transactional writes. It changes no entities, migrations, or seed scripts. The [author's verification](../../results/milestone-endpoints-carl.md) reports a local schema mismatch on the resource ID and category columns; deployed schema compatibility was not established. Verify resource identity and collection mappings and the goal enum/date mappings against isolated PostgreSQL before integration. The new goal service does not call the pre-existing native insert.
 
+## Assignment persistence in PR #77
+
+At [PR #77](https://github.com/gcc-capstone/mother-care/pull/77) head `e91e982`, the entity mappings add `resource_assignments`, `goal_templates`, and three nullable foreign-key columns on `goals`. Backend paths below start at `backend/MotherCare/src/main/java/org/FamilyLifeNetwork/MotherCare/`.
+
+- `resource/ResourceAssignment.java` stores required parent, resource, assigning-user references and an assignment timestamp. A unique constraint covers `(parent_id, resource_id)`.
+- `parent/ParentRepository.java` obtains a pessimistic write lock on the parent row. `ResourceAssignmentService.assign` holds it in a transaction while finding or saving the link. Sequential retries were verified locally. Simultaneous writes need a PostgreSQL concurrency check.
+- `goal/GoalTemplate.java` contains reusable text, category, and frequency defaults. `Goal.fromTemplate` copies those fields into `goals` and records the source, recipient, staff user, due date, assignment time, and initial incomplete state.
+- The three goal links are nullable for old rows. Queries scoped to a parent exclude unowned rows. New factory-created assignments require source, parent, and actor.
+- `DatabaseSeeder.java` now seeds two templates if the template table is empty. It no longer creates the old unowned goal seeds. Existing goal rows are retained. The count-based guard does not repair a partially populated template table.
+- Schema application uses the existing `ddl-auto=update` startup mechanism. No migration or backfill is included. Switching Git branches does not revert schema or database data.
+- The shared `users` table stores both base users and `Parent` profiles. A foreign key to `users.id` alone does not guarantee the recipient is a Parent. Assignment services resolve recipients through `ParentRepository`.
+
+Christian reported successful local assignment and reload tests with synthetic accounts. Read-only PostgreSQL checks during the session confirmed duplicate resource prevention, staff attribution, and goal ownership/copied text. These checks used a local sign-in workaround excluded from the PR. Fresh-environment provisioning and PR #76's raw Goal responses still need resolution. See the current [PR #77 review and results](../../results/pr-77.md).
+
 ## Review a database change
 
 1. Identify the records, ownership relationships, callers, and existing data affected by the change.

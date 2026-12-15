@@ -21,7 +21,19 @@ profile, goal, or care workflow as implemented.
 
 ## Goals backend slice
 
-[PR #76](https://github.com/gcc-capstone/mother-care/pull/76) at `5b69b50` adds Admin-only goal list, detail, create, and full-replacement update under `/mother-care/api/v1/goals`. The existing Goal model has no parent relationship. The patch adds neither parent assignment nor mother-scoped read or completion. The active goal screens remain placeholders and the portal API modules still use fixtures. Do not treat the Admin backend slice as an end-to-end goal flow. See the [PR #76 results](../../results/milestone-endpoints-carl.md).
+[PR #77](https://github.com/gcc-capstone/mother-care/pull/77), reviewed at `e91e982`, integrates PR #76 and adds an Admin-to-parent goal flow. Admin Web `src/screens/Goals.tsx` uses `src/api/goalAssignments.ts` to load parents/templates and assign a template with a due date. Mother PWA `src/screens/Goals.tsx` uses `src/api/goals.ts` to read assigned goals.
+
+All API paths have prefix `/mother-care/api/v1`.
+
+| Route | Access and behavior |
+| --- | --- |
+| `GET /goal-assignment-options` | Admin receives parent and template IDs/names. |
+| `POST /mothers/{motherId}/goals` | Admin selects a valid Parent, template ID, and due date. Saves an independent goal copy and records the signed-in local staff user. Returns a GoalResponse. |
+| `GET /me/goals` | Mother with a Parent profile reads her own goals, ordered by due date then ID. Returns ID, title, description, ISO due date, and completion state with no-store caching. |
+
+The backend lives in `goal/GoalAssignmentController.java`, `GoalAssignmentService.java`, `GoalResponse.java`, and `GoalTemplate.java`. Templates remain separate from individual goals. PWA completion controls and template management are outside this slice. Each successful assignment POST creates a new goal, so a retry after an uncertain response can create another instance.
+
+PR #76's Admin `/goals` CRUD endpoints still operate on the Goal entity. They create unowned rows and return raw entities. The new relationships make their response boundary an integration finding. Review it before exposing parent/staff data through those responses. See [PR #77 results](../../results/pr-77.md) and the [confirmed assignment decisions](../../DECISIONS.md#milestone-1-resource-links-and-goal-copies).
 
 ## Documented client direction
 
