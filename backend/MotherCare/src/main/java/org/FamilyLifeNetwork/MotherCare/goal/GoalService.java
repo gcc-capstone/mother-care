@@ -26,6 +26,7 @@ public class GoalService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Goal not found"));
     }
 
+    @Transactional
     public Goal createGoal(GoalRequest request) {
         validateRequest(request);
         Goal goal = new Goal();

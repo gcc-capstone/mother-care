@@ -25,6 +25,7 @@ public class ResourceService {
                         HttpStatus.NOT_FOUND, "Resource not found"));
     }
 
+    @Transactional
     public Resource createResource(ResourceRequest request) {
         validateRequest(request);
         Resource resource = new Resource();
