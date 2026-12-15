@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
+import org.FamilyLifeNetwork.MotherCare.parent.Parent;
 
 @RestController
 @RequestMapping("/mother-care/api/v1")
@@ -39,6 +40,36 @@ public class FormAssignmentController {
                                          @AuthenticationPrincipal OidcUser oidc) {
         return service.assign(formId, request, signedInUser(oidc));
     }
+
+        // Mother: her assigned forms
+    @GetMapping("/me/forms")
+    public List<AssignedFormResponse> myForms(@AuthenticationPrincipal OidcUser oidc) {
+        return service.formsFor(signedInMother(oidc).getId());
+    }
+
+    // Mother: one of her assigned forms
+    @GetMapping("/me/forms/{assignmentId}")
+    public AssignedFormResponse myForm(@PathVariable("assignmentId") Long assignmentId,
+                                       @AuthenticationPrincipal OidcUser oidc) {
+        return service.formFor(assignmentId, signedInMother(oidc).getId());
+    }
+
+    // Mother: submit her answers (sends back the form, now "Completed")
+    @PostMapping("/me/forms/{assignmentId}/responses")
+    public AssignedFormResponse submit(@PathVariable("assignmentId") Long assignmentId,
+                                       @RequestBody SubmitFormRequest request,
+                                       @AuthenticationPrincipal OidcUser oidc) {
+        return service.submit(assignmentId, signedInMother(oidc).getId(), request);
+    }
+
+    // The signed-in user, but only if they are a mother (a Parent) in our users table
+    private Parent signedInMother(OidcUser oidc) {
+        if (signedInUser(oidc) instanceof Parent mother) {
+            return mother;
+        }
+        throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+    }
+
 
     // Find the signed-in person's row in the users table (from their Keycloak sign-in)
     private User signedInUser(OidcUser oidc) {
