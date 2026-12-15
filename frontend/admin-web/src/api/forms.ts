@@ -1,5 +1,5 @@
 import type { Form, FormAssignment } from '../types'
-import { getJson, mockResponse, sendJson } from './http'
+import { getJson, sendJson } from './http'
 
 export function getForms(): Promise<Form[]> {
   return getJson<Form[]>('/forms')
@@ -19,6 +19,5 @@ export function saveForm(form: Form): Promise<Form> {
 }
 
 export function assignForm(formId: string, motherId: string, dueDate: string): Promise<FormAssignment> {
-  // TODO(backend): return sendJson<FormAssignment>('/form-assignments', 'POST', { formId, motherId, dueDate })
-  return mockResponse({ id: crypto.randomUUID(), formId, motherId, dueDate, status: 'Assigned' })
+  return sendJson<FormAssignment>(`/forms/${formId}/assignments`, 'POST', { motherId, dueDate })
 }
