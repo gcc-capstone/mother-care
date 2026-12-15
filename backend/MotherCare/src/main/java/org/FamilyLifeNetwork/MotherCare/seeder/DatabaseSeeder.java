@@ -17,7 +17,7 @@ public class DatabaseSeeder implements CommandLineRunner {
 
     private final ResourceRepository resourceRepository;
     private final FollowUpRepository followUpRepository;
-    private final GoalRepository goalRepository;
+    private final GoalTemplateRepository goalTemplateRepository;
     private final UserRepository userRepository;
     private final JdbcTemplate jdbc;
     private final FormRepository formRepository;
@@ -26,14 +26,14 @@ public class DatabaseSeeder implements CommandLineRunner {
     public DatabaseSeeder(UserRepository userRepository, 
         ResourceRepository resourceRepository, 
         FollowUpRepository followUpRepository, 
-        GoalRepository goalRepository, 
+        GoalTemplateRepository goalTemplateRepository,
         FormRepository formRepository,
         FormResponseRepository formResponceRepository,
         JdbcTemplate jdbc) {
         this.userRepository = userRepository;
         this.resourceRepository = resourceRepository;
         this.followUpRepository = followUpRepository;
-        this.goalRepository = goalRepository;
+        this.goalTemplateRepository = goalTemplateRepository;
         this.formRepository = formRepository;
         this.formResponseRepository = formResponceRepository;
         this.jdbc = jdbc;
@@ -80,28 +80,15 @@ public class DatabaseSeeder implements CommandLineRunner {
             resourceRepository.save(westmorlandIntermediateUnit7);
         }
 
-        if (goalRepository.count() == 0) {
-            Goal multivitaminGoal = new Goal();
-            multivitaminGoal.setName("Take a daily multivitamin");
-            multivitaminGoal.setDescription("Take a daily multivitamin to ensure you are getting the necessary nutrients for your health and your baby's development.");
-            multivitaminGoal.setCategory(GoalCategories.HEALTH);
-            multivitaminGoal.setFrequency("Daily");
-            multivitaminGoal.setDueDate(java.sql.Date.valueOf("2027-01-01"));
-            multivitaminGoal.setAssignedDate(java.sql.Date.valueOf("2026-12-01"));
-            multivitaminGoal.setCompleted(false);
-            multivitaminGoal.setReminderFrequency("Daily");
-            goalRepository.save(multivitaminGoal);
-
-            Goal visitSparrowsNestGoal = new Goal();
-            visitSparrowsNestGoal.setName("Visit The Sparrow's Nest");
-            visitSparrowsNestGoal.setDescription("Visit The Sparrow's Nest to access clothing for your upcoming job interview");
-            visitSparrowsNestGoal.setCategory(GoalCategories.EMPLOYMENT);
-            visitSparrowsNestGoal.setFrequency("Once");
-            visitSparrowsNestGoal.setDueDate(java.sql.Date.valueOf("2027-01-01"));
-            visitSparrowsNestGoal.setAssignedDate(java.sql.Date.valueOf("2026-12-01"));
-            visitSparrowsNestGoal.setCompleted(false);
-            visitSparrowsNestGoal.setReminderFrequency("Weekly");
-            goalRepository.save(visitSparrowsNestGoal);
+        if (goalTemplateRepository.count() == 0) {
+            goalTemplateRepository.saveAll(List.of(
+                    new GoalTemplate("Take a daily multivitamin",
+                            "Take a daily multivitamin to ensure you are getting the necessary nutrients for your health and your baby's development.",
+                            GoalCategories.HEALTH, "Daily", "Daily"),
+                    new GoalTemplate("Visit The Sparrow's Nest",
+                            "Visit The Sparrow's Nest to access clothing for your upcoming job interview",
+                            GoalCategories.EMPLOYMENT, "Once", "Weekly")
+            ));
         }
 
         if (followUpRepository.count() == 0) {

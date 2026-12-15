@@ -50,6 +50,14 @@ Keep proposed staff roles, counselor scope, private note visibility, and
 export permissions labeled as open until their intended behavior is
 confirmed and their enforcement is verified.
 
+## Assignment scope and local provisioning at PR #77
+
+At `e91e982`, `KeycloakSecurityConfig` adds Mother-only `/me/resource-assignments` and `/me/goals` paths and Admin-only assignment options and POST paths. These rules coexist with PR #76's catalog rules. The existing OIDC session, issuer/subject lookup, CORS, and CSRF helpers are reused.
+
+Christian approved resource and premade-goal assignment by any authenticated Admin to any valid Parent profile. Pickers return IDs/names only. The server records the local user UUID performing each assignment. Parent read controllers also require the resolved local user to be a `Parent`, then query by that account's UUID. This permission applies to the assignment actions described in the [decision record](../../DECISIONS.md#milestone-1-staff-assignment-scope).
+
+The committed first-login insert supplies only UUID, issuer, and subject. The local schema inspected during PR #77 testing requires `user_type` and parent-related fields, so PostgreSQL rejected login inserts. Local synthetic profiles and an unstaged WHERE NOT EXISTS guard allowed the demo to reuse existing accounts. That guard and the local accounts are excluded from the PR. Its browser results therefore do not establish fresh-account provisioning on the committed source. Resolve the insertion and Parent-profile setup before treating a fresh environment as supported. See [PR #77 findings](../../results/pr-77.md).
+
 ## Verify access changes
 
 - Check anonymous, permitted, and role-denied cases with synthetic users.
