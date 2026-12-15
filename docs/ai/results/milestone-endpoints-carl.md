@@ -1,6 +1,7 @@
 # Resource and goal endpoints — milestone-endpoints-carl
 
-- Revision: working-tree changes on `milestone-endpoints-carl`, based on `a8eb323`.
+- PR: [#76](https://github.com/gcc-capstone/mother-care/pull/76).
+- Review baseline: PR head `5b69b50`. The original local verification below describes working-tree changes based on `a8eb323`.
 - Scope: resource and goal reads, creation, and editing using the existing backend models and repositories.
 - Routes: `GET /mother-care/api/v1/resources`, `GET /mother-care/api/v1/resources/{id}`, `POST /mother-care/api/v1/resources`, and `PUT /mother-care/api/v1/resources/{id}`. Missing resources produce HTTP 404.
 - Creation accepts `ResourceRequest` (renamed from `CreateResourceRequest` for reuse by editing) with backend fields and no client-provided ID. JSON fields are unchanged. Requires a nonblank name and nonempty category/county arrays without nulls; validates existing field length limits and rejects null hours entries. Returns 201 with the saved resource and its Location URL.
@@ -29,7 +30,7 @@
 }
 ```
 
-## Verification
+## Author-reported verification
 
 - Environment: local Linux, OpenJDK 21.0.13.1, Gradle wrapper 9.8.2, offline dependencies.
 - From `backend/MotherCare/`: `bash ./gradlew test --tests 'org.FamilyLifeNetwork.MotherCare.resource.ResourceServiceTests' --tests 'org.FamilyLifeNetwork.MotherCare.auth.ResourceEndpointTests' --tests 'org.FamilyLifeNetwork.MotherCare.goal.GoalServiceTests' --tests 'org.FamilyLifeNetwork.MotherCare.auth.GoalEndpointTests' --offline --no-daemon` — passed; 41 tests, zero failures/errors. Java main and test sources compiled successfully.
@@ -41,6 +42,13 @@
 - Goal MockMvc tests use the real goal controller and service with a mocked goal repository: Admin list/detail/create/update, 201 Location, empty list, denied Mother/no-role/anonymous users for all four operations, CSRF requirements, invalid enum/date/text/completion input, invalid IDs, and missing-record responses. Denied requests never reach the repository.
 - The web tests mock AutoAuth customizers and exercise Spring's default CSRF behavior. They do not verify the real AutoAuth integration, Keycloak login, or role revocation in an existing session. No backend application startup or database access occurred during these checks.
 - `git diff --check` — passed.
+
+## PR review at `5b69b50`
+
+- Static review traced controllers, services, existing repositories, and both portals. No tests, backend startup, or database changes were performed during this review. The [Mother PWA Cloudflare preview](https://github.com/gcc-capstone/mother-care/pull/76/checks) passed at this head; it does not test the Spring backend.
+- Before treating the Resource API as usable against an existing database, verify the checked-in model against an isolated copy of the target schema and test catalog reads, create, and update with synthetic data. The author's local mismatch below means mocks alone cannot establish compatibility.
+- Before wiring mother-facing catalog reads, confirm the intended audience for each returned field and codify that contract in the response model and tests. Keep referral feedback and staff notes outside the public catalog contract unless explicitly approved.
+- The goal routes cover Admin CRUD without delete or parent assignment. The portals still use mock API contracts, so the mother-facing assignment and completion flow remains a separate slice.
 
 ## Remaining milestone work
 
