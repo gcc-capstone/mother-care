@@ -19,6 +19,10 @@ Start with the checked-in entities, repositories, configuration, and any migrati
 
 The merged PR #71 models persist definitions and responses but do not implement the November proposal’s assignment or version guarantees. PR #75 adds no database write path: the portals use independent fixtures. When wiring submission, use the [response history decision](../../DECISIONS.md#store-the-submitted-question-and-answer-snapshot) and verify JSON persistence and record ownership against isolated PostgreSQL.
 
+## Form template persistence in PR #78
+
+[PR #78](https://github.com/gcc-capstone/mother-care/pull/78) adds Admin template reads and writes through the existing Form repository and JSON column, with no schema or migration changes. The new template document stores a questions list. Legacy seed objects are tested with a mocked repository and are expected to display no questions; verify seeded reads and create/edit round trips against isolated PostgreSQL. This does not write FormResponse records or change the response snapshot decision. See [PR #78 results](../../results/pr-78.md).
+
 ## Resource and goal persistence
 
 [PR #76](https://github.com/gcc-capstone/mother-care/pull/76) at `5b69b50` uses existing Resource and Goal entities through standard JPA repository reads and transactional writes. It changes no entities, migrations, or seed scripts. The [author's verification](../../results/milestone-endpoints-carl.md) reports a local schema mismatch on the resource ID and category columns; deployed schema compatibility was not established. Verify resource identity and collection mappings and the goal enum/date mappings against isolated PostgreSQL before integration. The new goal service does not call the pre-existing native insert.

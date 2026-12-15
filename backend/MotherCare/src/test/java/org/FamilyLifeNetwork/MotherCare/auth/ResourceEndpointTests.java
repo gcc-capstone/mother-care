@@ -44,6 +44,10 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.server.ResponseStatusException;
+import org.FamilyLifeNetwork.MotherCare.forms.FormController;
+import org.FamilyLifeNetwork.MotherCare.forms.FormRepository;
+import org.FamilyLifeNetwork.MotherCare.forms.FormService;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.util.List;
 
@@ -241,11 +245,13 @@ class ResourceEndpointTests {
     @Configuration(proxyBeanMethods = false)
     @EnableWebMvc
     @EnableWebSecurity
-    @Import({KeycloakSecurityConfig.class, ResourceController.class, GoalController.class})
+    @Import({KeycloakSecurityConfig.class, ResourceController.class, GoalController.class, FormController.class})
     static class TestConfig {
         @Bean ResourceService resourceService() { return mock(ResourceService.class); }
         @Bean GoalRepository goalRepository() { return mock(GoalRepository.class); }
         @Bean GoalService goalService(GoalRepository goals) { return new GoalService(goals); }
+        @Bean FormRepository formRepository() { return mock(FormRepository.class); }
+        @Bean FormService formService(FormRepository forms) { return new FormService(forms, JsonMapper.builder().build()); }
         @Bean UserRepository userRepository() { return mock(UserRepository.class); }
         // Keep default Spring CSRF behavior without loading AutoAuth or a database.
         @Bean AutoAuthCsrfCustomizer csrf() { return mock(AutoAuthCsrfCustomizer.class); }

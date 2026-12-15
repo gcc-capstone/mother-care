@@ -19,6 +19,10 @@ The merged [PR #71](https://github.com/gcc-capstone/mother-care/pull/71) adds JP
 
 [PR #77](https://github.com/gcc-capstone/mother-care/pull/77) head `e91e982` includes PR #75 through its merge of main. Its live resource and goal assignment paths do not wire the Forms mocks to the database. Admin Forms still uses the independent mock mother picker in `frontend/admin-web/src/api/mothers.ts`. The new assignment pickers use real Parent UUIDs and can serve as a reference when Forms integration is separately approved. Form assignment/submission behavior was inspected statically during this review and was not rerun as a browser journey. See [PR #77 results](../../results/pr-77.md).
 
+## Admin template persistence in PR #78
+
+[PR #78](https://github.com/gcc-capstone/mother-care/pull/78) wires Admin Web template list, detail, create, and edit to the Admin-only Spring forms API. The server generates the form ID and updates replace the stored template questions. Assignment still uses a mock mother picker and mock API; Mother PWA still uses fixture assignments and mock submission. See [PR #78 results](../../results/pr-78.md) for validation and the remaining questions.
+
 ## Product direction and open decisions
 
 - Client feedback supports prefilled forms. Distinguish the suggested value from what the mother actually submits.
