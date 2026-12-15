@@ -46,9 +46,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @WebAppConfiguration
 @ContextConfiguration(classes = ResourceEndpointTests.TestConfig.class)
 class FormAssignmentEndpointTests {
-    private static final String ISSUER = "https://identity.example.invalid/realms/synthetic";
+    static final String ISSUER = "https://identity.example.invalid/realms/synthetic";
     private static final UUID STAFF_ID = UUID.fromString("00000000-0000-0000-0000-00000000000a");
-    private static final UUID MOTHER_ID = UUID.fromString("00000000-0000-0000-0000-00000000000b");
+    static final UUID MOTHER_ID = UUID.fromString("00000000-0000-0000-0000-00000000000b");
 
     @Autowired WebApplicationContext context;
     @Autowired FormRepository forms;
