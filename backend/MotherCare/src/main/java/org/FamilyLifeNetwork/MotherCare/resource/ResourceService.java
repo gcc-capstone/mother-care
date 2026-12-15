@@ -2,6 +2,7 @@ package org.FamilyLifeNetwork.MotherCare.resource;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
@@ -24,7 +25,22 @@ public class ResourceService {
                         HttpStatus.NOT_FOUND, "Resource not found"));
     }
 
-    public Resource createResource(CreateResourceRequest request) {
+    public Resource createResource(ResourceRequest request) {
+        validateRequest(request);
+        Resource resource = new Resource();
+        applyFields(resource, request);
+        return resourceRepository.save(resource);
+    }
+
+    @Transactional
+    public Resource updateResource(Long id, ResourceRequest request) {
+        validateRequest(request);
+        Resource resource = getResourceById(id);
+        applyFields(resource, request);
+        return resourceRepository.save(resource);
+    }
+
+    private static void validateRequest(ResourceRequest request) {
         if (request == null || request.name() == null || request.name().isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "name is required");
         }
@@ -44,8 +60,9 @@ public class ResourceService {
                 validateLength(hours, 512, "hours entry");
             }
         }
+    }
 
-        Resource resource = new Resource();
+    private static void applyFields(Resource resource, ResourceRequest request) {
         resource.setName(request.name());
         resource.setCategory(request.category());
         resource.setCountiesServed(request.countiesServed());
@@ -55,7 +72,6 @@ public class ResourceService {
         resource.setPrerequisites(request.prerequisites());
         resource.setHours(request.hours());
         resource.setNotes(request.notes());
-        return resourceRepository.save(resource);
     }
 
     private static void requireValues(List<?> values, String field) {

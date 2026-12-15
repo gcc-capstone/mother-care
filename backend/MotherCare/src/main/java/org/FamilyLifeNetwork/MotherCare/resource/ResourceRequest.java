@@ -2,7 +2,7 @@ package org.FamilyLifeNetwork.MotherCare.resource;
 
 import java.util.List;
 
-public record CreateResourceRequest(
+public record ResourceRequest(
         String name,
         List<category> category,
         List<counties> countiesServed,
